@@ -143,7 +143,7 @@ h2 { font-size: 34px; letter-spacing: -1.5px; font-weight: 460; line-height: 1.2
 .health-orbit>div { position: absolute; inset: 6px; border-radius: 50%; border: 6px solid #edbc9315; border-right-color: #edbc9399; border-top-color: #edbc93; transform: rotate(-35deg); }
 .health-orbit>div:nth-child(2) { inset: 20px; border-width: 3px; transform: rotate(15deg); border-color: #edbc9333; border-top-color: #edbc93aa; }
 .health-orbit>span { font-size: 30px; color: #edbc93; font-weight: 300; text-align: center; }
-.health-orbit>span>span { display: block; font: 12px var(--font-mono); color: #ab8f75; margin-top: 3px; }
+.health-orbit>span>span { display: block; font: 12px var(--font-mono); color: #c3a990; margin-top: 3px; }
 .health-art>svg { width: 100%; height: 65px; margin-left: -10px; }
 .health-art path { stroke: #edbc93; fill: none; stroke-width: 1.5; }
 .health-privacy { position: absolute; right: 0; bottom: 10px; display: flex; gap: 5px; align-items: center; font: 12px var(--font-mono); color: #a18b76; letter-spacing: .8px; }
@@ -244,6 +244,7 @@ kbd, .key { border: 1px solid #34412b; background: #1a2214; border-radius: 3px; 
 .command-button { align-items: center; white-space: nowrap; }
 .forecast-explorer { min-width: 0; }
 .forecast-canvas { touch-action: pan-y; }
+.forecast-canvas:focus-visible { outline-offset: -3px; }
 .chart-readout { display: block; min-height: 44px; padding: 0 15px 0 30px; color: #d7edc4; font: 12px/1.7 var(--font-mono); overflow-wrap: anywhere; }
 .chart-footnote { line-height: 1.8; }
 .desk-coordinates { letter-spacing: 0; }
