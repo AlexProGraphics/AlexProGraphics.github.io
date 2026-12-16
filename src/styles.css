@@ -50,7 +50,7 @@ h1>span:not(.title-cursor) { color: var(--acid); }
 .hero-caption>i { width: 2px; height: 2px; background: #59624f; }
 .hero-caption-extra { margin-left: 4px; color: #69735f; }
 .forecast-desk { position: relative; padding: 42px 0 0 12px; }
-.forecast-desk:before { content: ''; pointer-events: none; position: absolute; inset: 50px -30px -30px -40px; background: radial-gradient(ellipse, #a2d57708, transparent 68%); }
+.forecast-desk:before { content: ''; pointer-events: none; position: absolute; inset: 50px 0 -30px 0; background: radial-gradient(ellipse, #a2d57708, transparent 68%); }
 .desk-coordinates { position: absolute; right: 0; top: 0; color: #6c775f; font: 7px var(--font-mono); letter-spacing: 1px; }
 .desk-coordinates span { color: #3e4736; padding: 0 4px; }
 .forecast-top { display: flex; align-items: center; justify-content: space-between; font: 8px var(--font-mono); letter-spacing: 1.2px; color: #a0b28d; }
@@ -144,7 +144,7 @@ h2 { font-size: 34px; letter-spacing: -1.5px; font-weight: 460; line-height: 1.2
 .health-orbit>div:nth-child(2) { inset: 20px; border-width: 3px; transform: rotate(15deg); border-color: #edbc9333; border-top-color: #edbc93aa; }
 .health-orbit>span { font-size: 30px; color: #edbc93; font-weight: 300; text-align: center; }
 .health-orbit>span>span { display: block; font: 4px var(--font-mono); color: #ab8f75; margin-top: 3px; }
-.health-art svg { width: 100%; height: 65px; margin-left: -10px; }
+.health-art>svg { width: 100%; height: 65px; margin-left: -10px; }
 .health-art path { stroke: #edbc93; fill: none; stroke-width: 1.5; }
 .health-privacy { position: absolute; right: 0; bottom: 10px; display: flex; gap: 5px; align-items: center; font: 5px var(--font-mono); color: #a18b76; letter-spacing: .8px; }
 .allocation-art { margin: 23px 0 22px; display: flex; gap: 7px; position: relative; padding-bottom: 20px; }
