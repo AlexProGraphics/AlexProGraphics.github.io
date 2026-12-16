@@ -61,7 +61,11 @@ export default function ForecastCanvas({ paused, horizon }: { paused: boolean; h
       ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fillStyle = 'rgba(204,255,139,.1)'; ctx.fill()
       ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fillStyle = '#ccff8b'; ctx.fill()
       ctx.font = '10px "JetBrains Mono", monospace'; ctx.fillStyle = '#75816e'
-      ;['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'].forEach((label, i) => { ctx.textAlign = i === 6 ? 'right' : 'left'; ctx.fillText(label, x(i / 6), height - 14) })
+      const hours = width < 420 ? [0, 6, 12, 18, 24] : [0, 4, 8, 12, 16, 20, 24]
+      hours.forEach((hour, i) => {
+        ctx.textAlign = i === 0 ? 'left' : i === hours.length - 1 ? 'right' : 'center'
+        ctx.fillText(`${String(hour).padStart(2, '0')}:00`, x(hour / 24), height - 14)
+      })
       ctx.textAlign = 'left'; ctx.fillStyle = '#ccff8b'
       const labelX = Math.min(Math.max(px - 29, left), right - 75)
       ctx.fillText(`P50 · ${Math.round(66 + (height / 2 - py) * .3)}`, labelX, py - 22)
