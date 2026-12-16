@@ -20,7 +20,10 @@ export default function ForecastCanvas({ paused, horizon }: { paused: boolean; h
       draw()
     })
     const curve = (t: number) => height * (.55 - .17 * Math.sin(t * 7 - .8) - .075 * Math.sin(t * 20 + clock * .23) - t * .09)
-    const band = (t: number) => (12 + t * horizon * .68) * (1 + Math.sin(t * 6 + clock * .3) * .12 + (pointer.current.active ? Math.exp(-Math.pow((t - pointer.current.x) * 5, 2)) * (pointer.current.y - .3) * .65 : 0))
+    const band = (t: number) => {
+      const spread = (12 + t * horizon * .68) * (1 + Math.sin(t * 6 + clock * .3) * .12 + (pointer.current.active ? Math.exp(-Math.pow((t - pointer.current.x) * 5, 2)) * (pointer.current.y - .3) * .65 : 0))
+      return Math.max(1, Math.min(spread, (curve(t) - 40) / 1.65, (height - 50 - curve(t)) / 1.65))
+    }
     function draw() {
       if (!ctx) return
       ctx.clearRect(0, 0, width, height)
