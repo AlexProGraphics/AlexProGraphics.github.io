@@ -110,6 +110,8 @@ const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036
 function Palette({ lang, close, openProject, switchLang }: { lang: Lang; close: () => void; openProject: (p: Project) => void; switchLang: () => void }) {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
+  const searchQuery = normalize(query.trim())
+  const exactMatch = (label: string) => Number(normalize(label) === searchQuery)
   const keywords: Record<string, string> = {
     hermes: 'multiagente multi-agent guardrails calendario calendar codigo abierto open source scout',
     gridedge: 'energia energy electricity forecasting MIBEL mercado electrico',
@@ -124,7 +126,8 @@ function Palette({ lang, close, openProject, switchLang }: { lang: Lang; close: 
     { id: 'approach', label: lang === 'es' ? 'Mi enfoque' : 'My approach', hint: '01 → 04', search: 'mi enfoque my approach metodologia method', run: () => { close(); goToSection('approach') } },
     { id: 'contact', label: lang === 'es' ? 'Contacto' : 'Contact', hint: 'Email · GitHub', search: 'contacto contact email correo github amdelamorena@gmail.com', run: () => { close(); goToSection('contact') } },
     { id: 'lang', label: lang === 'es' ? 'Switch to English' : 'Cambiar a español', hint: 'ES / EN', search: 'idioma language español espanol spanish english ingles cambiar switch', run: () => { switchLang(); close() } },
-  ].filter(o => normalize(o.search).includes(normalize(query)))
+  ].filter(o => exactMatch(o.label) || normalize(o.search).includes(searchQuery))
+    .sort((a, b) => exactMatch(b.label) - exactMatch(a.label))
   useEffect(() => {
     document.getElementById(options[selected] ? `cmd-${options[selected].id}` : '')?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }, [selected, query])
