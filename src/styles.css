@@ -331,3 +331,46 @@ footer { flex-wrap: wrap; }
   .proof-strip b { white-space: normal; }
   .proof-strip b>span { letter-spacing: 0; }
 }
+
+.project-card.project-hermes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 34px;
+  align-content: center;
+  min-height: 0;
+  border-color: #485e32;
+}
+.project-hermes .card-meta, .project-hermes .card-footer { grid-column: 1 / -1; }
+.project-hermes .card-meta { color: var(--acid); }
+.project-hermes h3 { align-self: end; font-size: clamp(29px, 4vw, 51px); line-height: 1.06; }
+.project-hermes .card-description { max-width: 36ch; font-size: 15px; }
+.project-hermes .hermes-diagram { grid-area: 2 / 2 / span 2; justify-self: end; margin: 10px 0 20px; }
+.hermes-diagram {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  color: var(--acid);
+  border: 1px solid #374928;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at center, #22331b 0, transparent 69%),
+    radial-gradient(#35462a 1px, transparent 1px) 0 0 / 13px 13px, #11170e;
+}
+.hermes-diagram text { fill: #e0efd2; font: 14px var(--font-mono); }
+.hermes-diagram .hermes-diagram-caption { fill: #a8bf94; font-size: 12px; letter-spacing: 1px; }
+.hermes-diagram .hermes-diagram-detail { fill: #b4c8a3; font-size: 13px; }
+.hermes-diagram-node { fill: #171f13; stroke: #51663e; }
+.hermes-diagram-core { fill: #23391a; stroke: currentColor; }
+.hermes-diagram .hermes-diagram-core-title { fill: currentColor; font-size: 16px; font-weight: 600; }
+.hermes-diagram-wires { fill: none; stroke: #688650; stroke-width: 1.5; }
+.hermes-diagram-signal { stroke: currentColor; stroke-dasharray: 6 32; animation: hermes-signal 2s linear 2; }
+.case-panel > .hermes-diagram { margin: 0 auto 18px; }
+@keyframes hermes-signal { to { stroke-dashoffset: -38; } }
+
+@media (max-width: 760px) {
+  .project-card.project-hermes { display: flex; }
+  .project-hermes h3 { align-self: start; }
+  .project-hermes .card-description { font-size: 14px; }
+  .project-hermes .hermes-diagram { align-self: center; margin: 17px 0; }
+}

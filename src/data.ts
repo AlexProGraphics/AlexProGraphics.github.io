@@ -9,6 +9,32 @@ export type Project = {
 }
 export const projects: Project[] = [
   {
+    id: 'hermes', name: 'Hermes · GSSA 151', color: 'lime',
+    category: bi('01 / PROYECTO DESTACADO · IA AGÉNTICA', '01 / FLAGSHIP PROJECT · AGENTIC AI'),
+    description: bi('Un sistema multiagente de extremo a extremo para el trabajo diario de una organización scout, construido sobre Hermes Agent de código abierto.', 'An end-to-end multi-agent system for the daily work of a scouting organization, built on the open-source Hermes Agent.'),
+    stack: ['Hermes Agent', 'Python', 'Docker', 'WhatsApp', 'MCP', 'systemd', 'GitHub Actions'],
+    metric: bi('Un motor abierto', 'An open-source engine'),
+    metricLabel: bi('Hermes Agent de Nous Research; la integración de GSSA es privada.', 'Hermes Agent by Nous Research; the GSSA integration is private.'),
+    problem: bi('La coordinación del grupo, el calendario y la preparación del consejo viven en flujos distintos. El reto era que los agentes ayudaran allí donde ya trabaja el equipo, sin publicar borradores ni compartir contexto privado con el grupo.', 'Group coordination, calendar events and council preparation live in different workflows. The challenge was to bring agents into the team’s existing tools without publishing drafts or sharing private context with the group.'),
+    architecture: [
+      bi('WhatsApp aporta la conversación. Las tareas programadas generan recordatorios y preparan borradores sin esperar una petición manual.', 'WhatsApp brings in conversations. Scheduled jobs generate reminders and prepare drafts without waiting for a manual request.'),
+      bi('Hermes separa las tareas por perfil y skill. Un especialista prepara el orden del día del consejo con un contrato común de validación y modo de prueba sin envíos.', 'Hermes separates tasks by profile and skill. A specialist prepares the council agenda under a shared validation contract with a dry-run mode that sends nothing.'),
+      bi('El calendario oficial se consulta en modo de solo lectura; conectores MCP y scripts de Python amplían las herramientas disponibles.', 'The official calendar is read-only; MCP connectors and Python scripts extend the available tools.'),
+      bi('El motor se ejecuta en un contenedor en un VPS, con servicios systemd de apoyo y configuración versionada por separado.', 'The engine runs in a container on a VPS, with supporting systemd services and separately versioned configuration.'),
+    ],
+    decisions: [
+      bi('Separar las notas privadas de los hechos aprobados para compartir en WhatsApp.', 'Keep private notes separate from facts approved for sharing in WhatsApp.'),
+      bi('Preparar el orden del día como borrador y validarlo antes de compartirlo.', 'Prepare the council agenda as a draft and validate it before sharing.'),
+      bi('Mantener credenciales, historiales y estado de los agentes fuera del repositorio.', 'Keep credentials, histories and agent state out of the repository.'),
+    ],
+    evidence: [
+      bi('GitHub Actions ejecuta pruebas de Python sin red ni envíos, y revisa el árbol y los secretos. No despliega en el VPS.', 'GitHub Actions runs Python tests without network access or outbound messages, and checks the tree and scans for secrets. It does not deploy to the VPS.'),
+      bi('178 pruebas en la revisión local (3 omitidas), con cobertura de alcance de grupo, guardrails y flujos programados.', '178 tests in the local review (3 skipped), covering group scope, guardrails and scheduled workflows.'),
+    ],
+    link: 'https://github.com/NousResearch/hermes-agent',
+    linkLabel: bi('Hermes Agent · código abierto', 'Hermes Agent · open source'),
+  },
+  {
     id: 'gridedge', name: 'GridEdge', color: 'lime',
     category: bi('ENERGÍA · SISTEMA CUANTITATIVO', 'ENERGY · QUANTITATIVE SYSTEM'),
     description: bi('Una mesa de decisión para la incertidumbre del mercado eléctrico ibérico.', 'A decision desk for uncertainty in the Iberian power market.'),
