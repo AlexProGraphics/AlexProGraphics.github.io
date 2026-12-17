@@ -31,7 +31,7 @@ The Vite base path is `/` because this is a user site, not a project subpath. Al
 
 ## Content and interaction
 
-- `src/data.ts`: the six projects, verified evidence, architecture, engineering decisions and ES/EN copy.
+- `src/data.ts`: projects, verified evidence, architecture, engineering decisions and ES/EN copy.
 - `src/App.tsx`: layout, project filters, modal case studies and command palette.
 - `src/ForecastCanvas.tsx`: original Canvas 2D probabilistic visualization. **Synthetic illustration, not live market data or measured model performance.** Cursor position changes the crosshair and uncertainty band; the range slider changes its spread.
 - `src/styles.css`: visual tokens and responsive layouts.
