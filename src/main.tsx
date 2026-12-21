@@ -4,10 +4,11 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/atkinson-hyperlegible/latin-400.css";
 import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import App from "./App";
+import type { Lang } from "./data";
 import "./styles.css";
 hydrateRoot(
   document.getElementById("root")!,
   <React.StrictMode>
-    <App />
+    <App initialLang={document.documentElement.lang as Lang} />
   </React.StrictMode>,
 );

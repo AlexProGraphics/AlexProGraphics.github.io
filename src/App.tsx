@@ -60,8 +60,8 @@ function CaseBody({ project: p, lang }: { project: Project; lang: Lang }) {
     </div>
   );
 }
-export default function App() {
-  const [lang, setLang] = useState<Lang>("es");
+export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [scenario, setScenario] = useState(0);
   const [step, setStep] = useState(0);
   const [showReceipt, setShowReceipt] = useState(false);
@@ -75,7 +75,9 @@ export default function App() {
     } catch {
       /* Optional storage. */
     }
-    const choice = new URLSearchParams(location.search).get("lang") || saved;
+    const choice =
+      new URLSearchParams(location.search).get("lang") ||
+      (initialLang === "en" ? "en" : saved);
     if (choice === "en" || choice === "es") setLang(choice);
     const openHash = () => {
       let id: string;
@@ -93,7 +95,7 @@ export default function App() {
     openHash();
     window.addEventListener("hashchange", openHash);
     return () => window.removeEventListener("hashchange", openHash);
-  }, []);
+  }, [initialLang]);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -136,13 +138,27 @@ export default function App() {
           <a href="#contacto">{t("Hablemos", "Let’s talk")} ↗</a>
         </nav>
         <div className="language" aria-label={t("Idioma", "Language")}>
-          <button aria-pressed={lang === "es"} onClick={() => switchLang("es")}>
+          <a
+            href="./index.html?lang=es"
+            aria-current={lang === "es" ? "page" : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              switchLang("es");
+            }}
+          >
             ES
-          </button>
+          </a>
           <span>/</span>
-          <button aria-pressed={lang === "en"} onClick={() => switchLang("en")}>
+          <a
+            href="./en.html?lang=en"
+            aria-current={lang === "en" ? "page" : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              switchLang("en");
+            }}
+          >
             EN
-          </button>
+          </a>
         </div>
       </header>
       <main id="main">

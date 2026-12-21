@@ -156,13 +156,13 @@ p {
   gap: 1px;
   font-size: 12px;
 }
-.language button {
+.language a {
   background: none;
   min-width: 37px;
   height: 44px;
   opacity: 0.6;
 }
-.language button[aria-pressed="true"] {
+.language a[aria-current="page"] {
   opacity: 1;
   font-weight: 700;
   text-decoration: underline;
@@ -1245,7 +1245,7 @@ a:hover:not(.identity) {
     margin-left: auto;
     font-size: 11px;
   }
-  .language button {
+  .language a {
     min-width: 31px;
     height: 40px;
   }

@@ -9,11 +9,16 @@ const vite = await createServer({
 });
 try {
   const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
-  const html = renderToString(createElement(App));
-  writeFileSync(
-    "dist/index.html",
-    readFileSync("dist/index.html", "utf8").replace("<!--app-html-->", html),
-  );
+  const template = readFileSync("dist/index.html", "utf8");
+  for (const lang of ["es", "en"]) {
+    const html = renderToString(createElement(App, { initialLang: lang }));
+    writeFileSync(
+      lang === "es" ? "dist/index.html" : "dist/en.html",
+      template
+        .replace('lang="es"', `lang="${lang}"`)
+        .replace("<!--app-html-->", html),
+    );
+  }
 } finally {
   await vite.close();
 }
