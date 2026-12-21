@@ -1,45 +1,40 @@
-# Alejandro Muñoz de la Morena · Portfolio
+# Sistema vivo · propuesta A
 
-An OLED-dark, bilingual command desk for a Forward Deployed Engineer. Built with Vite, React, TypeScript, Tailwind CSS v4 and Framer Motion. No backend, analytics, external fonts, API keys or runtime services.
+Rediseño independiente del portfolio de Alejandro Muñoz de la Morena. Taller de agentes con cerámica mate, latón, Fraunces y Manrope. **No fusionar sin elegir esta propuesta.** `main` y GitHub Pages siguen siendo producción; esta rama no publica allí.
 
-## Develop
+## Desarrollo y exportación
 
 ```sh
 nvm use
-npm ci
+npm install
 npm run dev
-```
-
-Node 24 is pinned in `.nvmrc`. Open the localhost URL printed by Vite.
-
-```sh
 npm run check
+npm test
 npm run build
 npm run preview
 ```
 
-`dist/` is the production output. The build includes TypeScript's strict checks. Dependencies are pinned by `package-lock.json`. There are no pre-commit hooks.
+Node 24 (`.nvmrc`). No hay hooks de pre-commit. `npm run build` genera HTML completo en español (`dist/index.html`) e inglés (`dist/english.html`), y copia la exportación a `release/`. El módulo de Three.js solo se carga cerca del taller; las fichas y la lámina SVG original ya están en el HTML. Para previsualizar con Vite hay que construir primero: la exportación bilingüe es la ruta de lectura final.
 
-## Publish to GitHub Pages
+## Hosting aislado
 
-1. Use the repository `AlexProGraphics/AlexProGraphics.github.io` with `main` as the default branch.
-2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-3. Merge the portfolio PR into `main`. `.github/workflows/deploy.yml` builds and deploys `dist/` using the Pages environment. Pull requests only build; they never deploy.
-4. Confirm the Pages deployment at `https://alexprographics.github.io/` before sharing it.
+La carpeta `release/` se versiona intencionadamente para el hosting anónimo gratuito de raw.githack. URL de desarrollo:
 
-The Vite base path is `/` because this is a user site, not a project subpath. All navigation uses section anchors; no SPA route rewrites are needed. The canonical URL, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
+`https://raw.githack.com/AlexProGraphics/AlexProGraphics.github.io/redesign-a-sistema-vivo/release/index.html`
 
-## Content and interaction
+Para la entrega se usa `https://rawcdn.githack.com/AlexProGraphics/AlexProGraphics.github.io/COMMIT/release/index.html`, con un commit inmutable. No depende de esta VM ni de una sesión Devin. El servicio puede mostrar una confirmación anti-phishing al abrir HTML por primera vez y no ofrece SLA; no se evade ni oculta. Los activos usan rutas relativas. No hace falta cuenta, API key ni modificar Pages. Nunca ejecutar `workflow_dispatch` contra `main` para esta propuesta. El workflow también bloquea publicaciones manuales desde otras ramas.
 
-- `src/data.ts`: projects, verified evidence, architecture, engineering decisions and ES/EN copy.
-- `src/App.tsx`: layout, project filters, modal case studies and command palette.
-- `src/ForecastCanvas.tsx`: original Canvas 2D probabilistic visualization. **Synthetic illustration, not live market data or measured model performance.** Cursor position changes the crosshair and uncertainty band; the range slider changes its spread.
-- `src/styles.css`: visual tokens and responsive layouts.
+## Contenido y controles
 
-Spanish is the default language; the ES/EN toggle persists locally, and `?lang=en` or `?lang=es` overrides the saved preference. `⌘K` / `Ctrl+K` opens accent-insensitive command search; arrows and Enter select; Escape closes. Case studies use native modal dialogs with explicit focus containment and restoration. Reduced-motion preferences skip scroll fades and keep the chart static (without a pause control). Pausing preserves the exact animation frame. Canvas rendering is DPR-capped at 2, responds to DPR changes, and suspends its animation loop offscreen or in hidden tabs. Explore illustrative P10/P50/P90 values with a mouse, horizontal touch drag, or the arrow/Home/End keys. Mobile has 44px controls and the same case-study content.
+- `src/data.ts`: las siete fichas bilingües originales, sin reducir sus evidencias ni publicar código privado.
+- `src/machine.ts`: estados y salidas ficticias permitidas; una nota privada invalida inmediatamente el borrador anterior. Las pruebas recorren secuencias de acciones, incluida la llegada tardía de un resultado.
+- `src/workshop3d.ts`: escena original de primitivas, geometría redondeada y sombras simples; renderiza solo cuando cambia algo y pausa fuera de vista o con pestaña oculta.
+- `src/MachinePoster.tsx`: lámina SVG original, presente antes del JavaScript. Movimiento reducido evita cargar Three.js. Un error de importación o de WebGL no elimina la explicación ni las fichas.
+- ES/EN son documentos estáticos separados. No hay backend, telemetría, peticiones a modelos, credenciales ni envíos.
+- Las fichas secundarias usan `details` nativo; cada caso tiene un ancla persistente y conserva problema, arquitectura, decisiones, stack y evidencia.
 
-### Evidence and privacy
+## Privacidad, licencias y marcadores
 
-Project figures are a snapshot of the supplied repository review, not live metrics. CI coverage thresholds are distinguished from measured coverage. OddsLens explicitly reports its negative result. Frontera is not advertised as available on the App Store. All code repositories are currently private; cards open public case-study content rather than 404 repository URLs. Frontera links to its support website and GSSA 151 to its public product (internal features may require authentication). Card diagrams are conceptual, not product screenshots or actual ledger records. No personal user data is included.
+Solo se incluye la captura propia del portfolio anterior, nunca capturas de terceros. La demo solo usa datos inventados y siempre acaba en borrador. Los enlaces públicos existentes se conservan. Las cifras son instantáneas de la revisión original, no mediciones de este rediseño ni métricas en vivo.
 
-Contact uses the supplied email `amdelamorena@gmail.com` and the verified GitHub profile. No LinkedIn address is invented. The Open Graph image is a committed static asset; the normal Node build does not require Python or an image service.
+Fuentes autohospedadas: Fraunces y Manrope, SIL OFL. Three.js y React: MIT. Avisos en `public/licenses/`. La dirección de arte, modelos, diagramas y código de la interfaz son originales. Para completar: `[Resumen de trayectoria ES]`, `[Career summary EN]` y `[URL de LinkedIn]` / `[LinkedIn URL]`; este último no es un enlace hasta disponer del dato real.
