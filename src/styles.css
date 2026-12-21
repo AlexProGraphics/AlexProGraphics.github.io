@@ -1832,6 +1832,10 @@ a:hover:not(.identity) {
   details > * {
     display: block !important;
   }
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
   .case-body {
     break-inside: avoid;
   }
