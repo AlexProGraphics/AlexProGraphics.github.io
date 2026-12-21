@@ -68,6 +68,20 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
   const t = (es: string, en: string) => (lang === "es" ? es : en);
   const current = scenarios[scenario];
   const receipt = makeReceipt(current, step);
+  const phase = step === 3 ? 2 : step === 4 ? 3 : step;
+  function frameMobile(id: string) {
+    if (!window.matchMedia("(max-width: 700px)").matches) return;
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      target?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+      target?.focus({ preventScroll: true });
+    });
+  }
   useEffect(() => {
     let saved: string | null = null;
     try {
@@ -211,6 +225,21 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   "Don’t take my word for it. See how I think, right here.",
                 )}
               </span>
+              <div className="mini-proof">
+                <small>
+                  {t("MUESTRA SIMULADA / HERMES", "SIMULATED SAMPLE / HERMES")}
+                </small>
+                <del>
+                  × {t("Nota privada ficticia", "Fictional private note")}
+                </del>
+                <strong>
+                  ✓{" "}
+                  {t(
+                    "Agenda sin datos privados",
+                    "Agenda without private data",
+                  )}
+                </strong>
+              </div>
               <a href="#hermes">Hermes · GSSA 151 ↗</a>
             </aside>
           </div>
@@ -265,6 +294,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                     setScenario(i);
                     setStep(0);
                     setShowReceipt(false);
+                    frameMobile("expediente");
                   }}
                   aria-pressed={scenario === i}
                 >
@@ -291,7 +321,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                 )}
               </div>
             </div>
-            <div className="file" id="expediente">
+            <div className="file" id="expediente" tabIndex={-1}>
               <div className="file-tab">
                 {t("EXPEDIENTE", "CASE FILE")} 0{scenario + 1}
                 <span>{t("SIMULACIÓN", "SIMULATION")}</span>
@@ -299,7 +329,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
               <div className="paper">
                 <div className="paper-head">
                   <span>A.M. / {current.id.toUpperCase()}</span>
-                  <span>0{Math.min(step + 1, 4)} / 04</span>
+                  <span>0{phase + 1} / 04</span>
                 </div>
                 <ol
                   className="step-tabs"
@@ -314,19 +344,19 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                     <li
                       key={name}
                       className={
-                        Math.min(step, 3) === i
-                          ? "active"
-                          : step > i
-                            ? "done"
-                            : ""
+                        phase === i ? "active" : phase > i ? "done" : ""
                       }
                     >
-                      <span>{step > i ? "✓" : `0${i + 1}`}</span>
+                      <span>{phase > i ? "✓" : `0${i + 1}`}</span>
                       {name}
                     </li>
                   ))}
                 </ol>
-                <div className="stage-content">
+                <div
+                  className={`stage-content ${step === 2 ? "is-blocked" : step >= 3 ? "is-corrected" : ""}`}
+                  id="paso-actual"
+                  tabIndex={-1}
+                >
                   <div
                     className={`status ${step === 2 ? "blocked" : ""}`}
                     aria-live="polite"
@@ -336,6 +366,21 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   </div>
                   <h3>{current.steps[step].title[lang]}</h3>
                   <p>{current.steps[step].body[lang]}</p>
+                  {step >= 2 && (
+                    <div className="revision-mark">
+                      <span>
+                        {step === 2 ? "×" : "✓"}{" "}
+                        {step === 2
+                          ? t("RETENIDO", "HELD")
+                          : t("RETIRADO DEL BORRADOR", "REMOVED FROM DRAFT")}
+                      </span>
+                      {step === 2 ? (
+                        <strong>{current.blocked[lang]}</strong>
+                      ) : (
+                        <del>{current.blocked[lang]}</del>
+                      )}
+                    </div>
+                  )}
                   <div className="tool-slips">
                     {current.steps[step].artifacts.map((a, i) => (
                       <div key={i}>
@@ -354,6 +399,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       onClick={() => {
                         setStep((s) => nextStep(s));
                         setShowReceipt(false);
+                        frameMobile("paso-actual");
                       }}
                     >
                       {step === 2
@@ -364,7 +410,10 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   ) : (
                     <button
                       className="button navy"
-                      onClick={() => setShowReceipt((v) => !v)}
+                      onClick={() => {
+                        if (!showReceipt) frameMobile("comprobante");
+                        setShowReceipt((v) => !v);
+                      }}
                       aria-expanded={showReceipt}
                     >
                       {showReceipt
@@ -379,6 +428,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       onClick={() => {
                         setStep(4);
                         setShowReceipt(true);
+                        frameMobile("comprobante");
                       }}
                     >
                       {t("Ver resultado ahora", "See result now")}
@@ -389,6 +439,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       onClick={() => {
                         setStep(0);
                         setShowReceipt(false);
+                        frameMobile("expediente");
                       }}
                     >
                       {t("Verificar otra vez", "Verify again")}
@@ -396,7 +447,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   )}
                 </div>
                 {showReceipt && receipt && (
-                  <div className="receipt">
+                  <div className="receipt" id="comprobante" tabIndex={-1}>
                     <div className="receipt-top">
                       <span className="eyebrow">
                         {t("COMPROBANTE DE EJECUCIÓN", "EXECUTION RECEIPT")}
@@ -698,8 +749,8 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
               <div className="critique-log">
                 <p>
                   {t(
-                    "Las rondas de crítica se documentarán aquí tras probar el primer despliegue.",
-                    "Critique rounds will be recorded here after testing the first deployment.",
+                    "La primera prueba anónima descartó un CDN con aviso publicitario. La ronda 1 recuperó el contraste del guion y convirtió el dato rechazado en una marca de revisión visible. El móvil encuadra ahora la evidencia tras cada acción.",
+                    "The first anonymous test rejected a CDN with an advertising gate. Round 1 restored script contrast and turned rejected data into a visible revision mark. Mobile now frames evidence after each action.",
                   )}
                 </p>
               </div>

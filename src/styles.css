@@ -158,7 +158,10 @@ p {
 }
 .language a {
   background: none;
-  min-width: 37px;
+  min-width: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   height: 44px;
   opacity: 0.6;
 }
@@ -1246,8 +1249,8 @@ a:hover:not(.identity) {
     font-size: 11px;
   }
   .language a {
-    min-width: 31px;
-    height: 40px;
+    min-width: 44px;
+    height: 44px;
   }
   .hero {
     padding: 23px 6% 0;
@@ -1738,7 +1741,11 @@ a:hover:not(.identity) {
   }
 }
 .static-trace {
-  padding-top: 16px;
+  padding: 10px 20px;
+  margin-top: 22px;
+  color: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: 2px;
   font-size: 12px;
 }
 .static-trace summary {
@@ -1758,8 +1765,103 @@ a:hover:not(.identity) {
   display: flex;
 }
 .static-trace > p {
-  color: var(--muted);
+  color: var(--rule);
   font-size: 11px;
+}
+.mini-proof {
+  border-top: 1px dashed var(--ink);
+  padding-top: 12px;
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.mini-proof small {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+.mini-proof del {
+  color: var(--rust);
+}
+.revision-mark {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--ink);
+  border-left-width: 5px;
+  margin: 18px 0;
+  font-size: 12px;
+}
+.revision-mark > span {
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+.is-blocked .revision-mark {
+  border-color: var(--rust);
+  color: var(--rust);
+  background: #9a34250a;
+}
+.is-corrected .revision-mark {
+  border-style: dashed;
+  border-left-style: solid;
+}
+#expediente,
+#paso-actual,
+#comprobante {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .brief {
+    padding: 14px 6px;
+  }
+  .brief strong {
+    font-size: 19px;
+    margin: 0;
+  }
+  .brief .eyebrow,
+  .brief small {
+    display: none;
+  }
+  .brief.selected {
+    padding: 15px 12px;
+  }
+  .brief.selected .eyebrow {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .header nav a,
+  .hero-bottom > a {
+    min-height: 44px;
+  }
+  .hero-note {
+    display: block;
+    padding: 0;
+    background: none;
+    transform: none;
+    box-shadow: none;
+    max-width: none;
+  }
+  .hero-note > :not(.mini-proof) {
+    display: none;
+  }
+  .mini-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 12px 0 0;
+    font-size: 12px;
+  }
+  .mini-proof small {
+    width: 100%;
+  }
+  .static-trace {
+    padding: 10px 15px;
+  }
+  footer {
+    padding-bottom: 60px;
+  }
 }
 @media (min-width: 1100px) {
   .desk-grid:has(.receipt) {
