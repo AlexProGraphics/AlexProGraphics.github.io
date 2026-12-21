@@ -108,6 +108,10 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
     }
     const url = new URL(location.href);
     url.searchParams.set("lang", value);
+    url.pathname = url.pathname.replace(
+      /[^/]*$/,
+      value === "en" ? "en.html" : "index.html",
+    );
     history.replaceState(null, "", url);
   }
   return (
@@ -322,10 +326,11 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                     </li>
                   ))}
                 </ol>
-                <div className="stage-content" key={`${scenario}-${step}`}>
+                <div className="stage-content">
                   <div
                     className={`status ${step === 2 ? "blocked" : ""}`}
                     aria-live="polite"
+                    aria-atomic="true"
                   >
                     {current.steps[step].status[lang]}
                   </div>
