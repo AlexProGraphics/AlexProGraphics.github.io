@@ -1,45 +1,36 @@
-# Alejandro Muñoz de la Morena · Portfolio
+# Propuesta C · La web se usa
 
-An OLED-dark, bilingual command desk for a Forward Deployed Engineer. Built with Vite, React, TypeScript, Tailwind CSS v4 and Framer Motion. No backend, analytics, external fonts, API keys or runtime services.
+Rediseño bilingüe del portfolio de Alejandro Muñoz de la Morena. Una mesa de encargos guionizados conecta cada necesidad con evidencia de sus siete proyectos. Amarillo ficha, tinta azul, Bricolage Grotesque y Atkinson Hyperlegible (OFL, autoalojadas).
 
-## Develop
+## Desarrollo
 
 ```sh
 nvm use
 npm ci
 npm run dev
-```
-
-Node 24 is pinned in `.nvmrc`. Open the localhost URL printed by Vite.
-
-```sh
 npm run check
 npm run build
 npm run preview
 ```
 
-`dist/` is the production output. The build includes TypeScript's strict checks. Dependencies are pinned by `package-lock.json`. There are no pre-commit hooks.
+Node 24 está fijado en `.nvmrc`. No hay hooks de pre-commit. El build pre-renderiza todo el contenido de lectura como HTML; los detalles de los casos funcionan sin JavaScript. El controlador de la demo se hidrata sin pedir servicios externos. ES/EN persiste solo si el navegador permite almacenamiento local.
 
-## Publish to GitHub Pages
+## Publicación aislada
 
-1. Use the repository `AlexProGraphics/AlexProGraphics.github.io` with `main` as the default branch.
-2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-3. Merge the portfolio PR into `main`. `.github/workflows/deploy.yml` builds and deploys `dist/` using the Pages environment. Pull requests only build; they never deploy.
-4. Confirm the Pages deployment at `https://alexprographics.github.io/` before sharing it.
+`npm run release:preview` genera `preview-c/`, artefacto estático que esta rama conserva para servirlo mediante el CDN gratuito [raw.githack.com](https://raw.githack.com/). La URL de entrega utiliza un SHA de commit, no depende de una VM ni de una sesión de Devin. El CDN no ofrece SLA ni garantía de permanencia; mientras el repositorio siga público y el servicio funcione, el commit es accesible anónimamente. Los builds nuevos tienen URL nueva para evitar la caché permanente de los anteriores.
 
-The Vite base path is `/` because this is a user site, not a project subpath. All navigation uses section anchors; no SPA route rewrites are needed. The canonical URL, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
+No se modifica `main` ni se fusiona este PR. El workflow de Pages comprueba explícitamente `refs/heads/main` para subir y desplegar artefactos, también en ejecución manual. Un PR solo compila. Los recursos usan rutas relativas para admitir la URL del CDN. La propuesta lleva `noindex,nofollow`; no compite con el sitio de producción.
 
-## Content and interaction
+## Contenido, privacidad y decisiones
 
-- `src/data.ts`: projects, verified evidence, architecture, engineering decisions and ES/EN copy.
-- `src/App.tsx`: layout, project filters, modal case studies and command palette.
-- `src/ForecastCanvas.tsx`: original Canvas 2D probabilistic visualization. **Synthetic illustration, not live market data or measured model performance.** Cursor position changes the crosshair and uncertainty band; the range slider changes its spread.
-- `src/styles.css`: visual tokens and responsive layouts.
+- `src/data.ts` conserva íntegros los siete casos públicos y sus dos idiomas: problema, arquitectura, decisiones, evidencia y enlaces.
+- Hermes tiene sección propia y es el primer encargo; GridEdge, Forecast Engine y webx son rutas de evidencia de primer nivel.
+- La demo usa fixtures locales ficticios. No usa API, IA real, red, envíos, cuentas, telemetría ni código privado. Los pasos avanzan por decisión del visitante, sin esperas ficticias. Siempre se puede saltar al resultado o leer la traza completa.
+- Se elimina la propuesta con nota privada, dato posterior al corte o fuente inexistente antes del comprobante. Esto ilustra una política: no ejecuta validadores del sistema real.
+- Las fichas tienen enlaces hash estables, detalles nativos y vuelta al expediente. Foco visible y movimiento reducido sin interpolaciones; no se secuestra el scroll.
+- La pieza de proceso publica solo la captura del portfolio propio anterior. No se publica ninguna captura de webs ajenas del archivo privado.
+- Solo quedan los marcadores de trayectoria ES/EN y URL de LinkedIn, que permanece como texto no interactivo. Email y GitHub conservan los contactos públicos.
 
-Spanish is the default language; the ES/EN toggle persists locally, and `?lang=en` or `?lang=es` overrides the saved preference. `⌘K` / `Ctrl+K` opens accent-insensitive command search; arrows and Enter select; Escape closes. Case studies use native modal dialogs with explicit focus containment and restoration. Reduced-motion preferences skip scroll fades and keep the chart static (without a pause control). Pausing preserves the exact animation frame. Canvas rendering is DPR-capped at 2, responds to DPR changes, and suspends its animation loop offscreen or in hidden tabs. Explore illustrative P10/P50/P90 values with a mouse, horizontal touch drag, or the arrow/Home/End keys. Mobile has 44px controls and the same case-study content.
+## Evidencia que no debe malinterpretarse
 
-### Evidence and privacy
-
-Project figures are a snapshot of the supplied repository review, not live metrics. CI coverage thresholds are distinguished from measured coverage. OddsLens explicitly reports its negative result. Frontera is not advertised as available on the App Store. All code repositories are currently private; cards open public case-study content rather than 404 repository URLs. Frontera links to its support website and GSSA 151 to its public product (internal features may require authentication). Card diagrams are conceptual, not product screenshots or actual ledger records. No personal user data is included.
-
-Contact uses the supplied email `amdelamorena@gmail.com` and the verified GitHub profile. No LinkedIn address is invented. The Open Graph image is a committed static asset; the normal Node build does not require Python or an image service.
+Hermes: 178 pruebas en revisión local, 3 omitidas; CI sin red/envíos y sin despliegue al VPS. Forecast Engine: 429 tests, 57 anti-leakage y 81,7 % registrado, no contador en vivo. GridEdge: el 80 % es umbral CI, no cobertura medida. OddsLens: resultado negativo frente a Pinnacle. Frontera: iOS en desarrollo, no disponibilidad en App Store. webx no tiene repositorio público independiente. GSSA 151 es un producto distinto de Hermes.
