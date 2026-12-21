@@ -78,9 +78,14 @@ export default function App() {
     const choice = new URLSearchParams(location.search).get("lang") || saved;
     if (choice === "en" || choice === "es") setLang(choice);
     const openHash = () => {
-      const element = document.getElementById(
-        decodeURIComponent(location.hash.slice(1)),
-      );
+      let id: string;
+      try {
+        id = decodeURIComponent(location.hash.slice(1));
+      } catch {
+        // A malformed external fragment must not unmount the portfolio.
+        return;
+      }
+      const element = document.getElementById(id);
       if (element instanceof HTMLDetailsElement) element.open = true;
       if (element)
         requestAnimationFrame(() => element.scrollIntoView({ block: "start" }));
