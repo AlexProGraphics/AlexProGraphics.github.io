@@ -1,16 +1,17 @@
-# Alejandro Muñoz de la Morena · Portfolio
+# B · Editorial en movimiento
 
-An OLED-dark, bilingual command desk for a Forward Deployed Engineer. Built with Vite, React, TypeScript, Tailwind CSS v4 and Framer Motion. No backend, analytics, external fonts, API keys or runtime services.
+Alternative bilingual portfolio for Alejandro Muñoz de la Morena. A printer’s proof that exposes how an AI draft is corrected and verified. This branch is for comparison; **do not merge or change the live GitHub Pages site**.
 
 ## Develop
 
 ```sh
-nvm use
-npm ci
+source "$HOME/.nvm/nvm.sh"
+nvm use 24
+npm install
 npm run dev
 ```
 
-Node 24 is pinned in `.nvmrc`. Open the localhost URL printed by Vite.
+There are no pre-commit hooks. Source content is in `src/data.ts`; composition and the deterministic proof are in `src/App.tsx`; the visual system is in `src/styles.css`.
 
 ```sh
 npm run check
@@ -18,28 +19,30 @@ npm run build
 npm run preview
 ```
 
-`dist/` is the production output. The build includes TypeScript's strict checks. Dependencies are pinned by `package-lock.json`. There are no pre-commit hooks.
+The build prerenders both `dist/index.html` and `dist/en.html`, including the seven full case studies and all three proof versions. Native disclosure widgets remain usable without JavaScript. With JavaScript, three buttons compare proposal, correction and verification; no API, accounts, outbound messages or private system connections exist. Reduced motion removes animation and smooth scrolling.
 
-## Publish to GitHub Pages
+## Isolated public comparison build
 
-1. Use the repository `AlexProGraphics/AlexProGraphics.github.io` with `main` as the default branch.
-2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-3. Merge the portfolio PR into `main`. `.github/workflows/deploy.yml` builds and deploys `dist/` using the Pages environment. Pull requests only build; they never deploy.
-4. Confirm the Pages deployment at `https://alexprographics.github.io/` before sharing it.
+```sh
+npm run build
+node scripts/export-preview.mjs
+```
 
-The Vite base path is `/` because this is a user site, not a project subpath. All navigation uses section anchors; no SPA route rewrites are needed. The canonical URL, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
+Commit `preview/` to this branch. A pinned public URL has this form:
 
-## Content and interaction
+`https://raw.githack.com/AlexProGraphics/AlexProGraphics.github.io/COMMIT/preview/index.html`
 
-- `src/data.ts`: projects, verified evidence, architecture, engineering decisions and ES/EN copy.
-- `src/App.tsx`: layout, project filters, modal case studies and command palette.
-- `src/ForecastCanvas.tsx`: original Canvas 2D probabilistic visualization. **Synthetic illustration, not live market data or measured model performance.** Cursor position changes the crosshair and uncertainty band; the range slider changes its spread.
-- `src/styles.css`: visual tokens and responsive layouts.
+For the permanently cached CDN form use `rawcdn.githack.com` with the exact commit. Read [the service documentation](https://raw.githack.com/): a first-time browser visitor must confirm the repository in an external-content notice. This service is free and independent of this session, but has no uptime SLA. No hosting credentials, separate repository, Pages deployment or paid account is needed. Source files and assets use relative paths. English is `en.html` alongside the Spanish entry.
 
-Spanish is the default language; the ES/EN toggle persists locally, and `?lang=en` or `?lang=es` overrides the saved preference. `⌘K` / `Ctrl+K` opens accent-insensitive command search; arrows and Enter select; Escape closes. Case studies use native modal dialogs with explicit focus containment and restoration. Reduced-motion preferences skip scroll fades and keep the chart static (without a pause control). Pausing preserves the exact animation frame. Canvas rendering is DPR-capped at 2, responds to DPR changes, and suspends its animation loop offscreen or in hidden tabs. Explore illustrative P10/P50/P90 values with a mouse, horizontal touch drag, or the arrow/Home/End keys. Mobile has 44px controls and the same case-study content.
+The Pages workflow only uploads and deploys from `refs/heads/main`; a PR build does not publish. `main` and https://alexprographics.github.io/ are production, not this preview.
 
-### Evidence and privacy
+## Evidence and privacy
 
-Project figures are a snapshot of the supplied repository review, not live metrics. CI coverage thresholds are distinguished from measured coverage. OddsLens explicitly reports its negative result. Frontera is not advertised as available on the App Store. All code repositories are currently private; cards open public case-study content rather than 404 repository URLs. Frontera links to its support website and GSSA 151 to its public product (internal features may require authentication). Card diagrams are conceptual, not product screenshots or actual ledger records. No personal user data is included.
+- Seven case studies keep their supplied architecture, decisions, evidence and access limitations. Test counts are review snapshots, not live metrics or model-accuracy measurements.
+- Hermes Agent is attributed to Nous Research. Alejandro’s integration is private; the agenda in the proof is fictional and never sent.
+- OddsLens keeps its negative benchmark; Frontera links to support, not an unverified App Store download. Internal GSSA features may require authentication.
+- Only an image of this portfolio’s old homepage was extracted from the private research archive. No screenshots of other sites, private code, logs, users or health data are published.
+- Bodoni Moda and Source Serif 4 are local fonts under SIL OFL. Their licenses accompany the public assets.
+- Contact uses the already-public email and GitHub. Career summary and LinkedIn are explicit placeholders, never invented.
 
-Contact uses the supplied email `amdelamorena@gmail.com` and the verified GitHub profile. No LinkedIn address is invented. The Open Graph image is a committed static asset; the normal Node build does not require Python or an image service.
+Spanish decision log and critique notes: `DECISIONES-B.md`.

@@ -11,7 +11,7 @@
 - El borrador final conserva por escrito el motivo de la exclusión. En móvil la nota aparece bajo la línea; no se miniaturiza un pliego horizontal. Reduced motion desactiva animación y scroll suave; el contenido nunca depende de una transición.
 - Preservé la atribución de Hermes Agent a Nous Research. Los números son snapshots de la revisión existente, no mediciones nuevas ni métricas de calidad del LLM; OddsLens mantiene su resultado negativo. Código privado no se enlaza como si fuera público.
 - Solo se extrae del zip privado la captura del portfolio propio `antes-1440-inicio.jpg`. No se incorpora el zip, logs ni capturas ajenas. La pieza pública distingue investigación recibida, concepto y decisiones reales de esta construcción.
-- Hosting de comparación elegido: build estático versionado en `preview/`, servido por raw.githack / su CDN desde la rama o un commit. Servicio gratuito sin cuenta ni claves; no usa GitHub Pages ni depende de esta VM. Su documentación declara caché CDN permanente por URL y ausencia de SLA. No se promete disponibilidad perpetua ni se recomienda como hosting de producción definitivo.
+- Hosting de comparación elegido: build estático versionado en `preview/`, servido por raw.githack / su CDN desde la rama o un commit. Servicio gratuito sin cuenta ni claves; no usa GitHub Pages ni depende de esta VM. Su documentación declara caché CDN permanente por URL y ausencia de SLA. El navegador anónimo mostró un aviso externo con publicidad y «Open the page» antes de abrir el portfolio, sin registro; esa fricción se comunica y no se oculta. No se promete disponibilidad perpetua ni se recomienda como hosting de producción definitivo.
 - Metadatos `noindex,nofollow` para no competir con la web vigente; rutas relativas para poder servir en un subdirectorio. No se modifica el dominio de producción.
 - Eliminé las dependencias del concepto antiguo que ya no se usan (canvas, motion, Tailwind, iconos y fuentes sans/mono). Se usan React, CSS y SVG propio.
 
@@ -26,4 +26,8 @@ Rendimiento y Safari en un iPhone físico, recepción real del correo (no se env
 
 ## Críticas a 1440 y 390
 
-Se registran después de cada recorrido desplegado; no se presentan como realizadas antes de ejecutarlas.
+### Pase preliminar — baea879, interrumpido (no cuenta como ronda)
+
+El agente confirmó ES/EN a 1440 y 390 en incógnito y acceso a Hermes. Vio el descendente de «código» demasiado cerca de la siguiente línea y una posible toma a medio movimiento en «verifica». Aumenté el interlineado y retiré la máscara de entrada: animar no debe recortar texto ni siquiera durante el movimiento. El pase se interrumpió para corregir dos hallazgos del PR (idioma en servidor de desarrollo e impresión de fichas cerradas); no se cuenta como ronda terminada.
+
+Las tres rondas completas se registran al ejecutarlas.
