@@ -1718,7 +1718,8 @@ footer h2 {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 0 25px 13px;
+  padding: 10px 25px;
+  border-bottom: 1px solid var(--line);
   font-size: 11px;
 }
 .proof-reading-links button {
@@ -1771,7 +1772,7 @@ footer {
     padding: 12px 18px;
   }
   .proof-reading-links {
-    padding: 0 18px 12px;
+    padding: 8px 18px;
     gap: 14px;
     font-size: 10px;
   }

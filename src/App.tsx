@@ -138,7 +138,15 @@ function Proof({ lang }: Props) {
           </button>
         ))}
       </div>
-      <div className="proof-paper">
+      <div className="proof-reading-links">
+        <button onClick={() => setReading(!reading)} aria-expanded={reading} aria-controls="proof-versions">
+          {reading
+            ? t("Volver a la prueba interactiva", "Return to the interactive proof")
+            : t("Leer las tres versiones", "Read all three versions")}
+        </button>
+        <a href="#caso-hermes">{t("Ir al caso", "Go to case")} ↗</a>
+      </div>
+      <div className="proof-paper" id="proof-versions">
         {[0, 1, 2].map((i) => (
           <section
             key={i}
@@ -222,17 +230,6 @@ function Proof({ lang }: Props) {
             </div>
           </section>
         ))}
-      </div>
-      <div className="proof-reading-links">
-        <button onClick={() => setReading(!reading)} aria-expanded={reading}>
-          {reading
-            ? t(
-                "Volver a la prueba interactiva",
-                "Return to the interactive proof",
-              )
-            : t("Leer las tres versiones", "Read all three versions")}
-        </button>
-        <a href="#caso-hermes">{t("Ir al caso", "Go to case")} ↗</a>
       </div>
       <p className="sr-only" aria-live="polite">
         {enhanced
