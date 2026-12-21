@@ -1,3 +1,5 @@
+artifacts/
+.prerender/
 node_modules
 dist
 *.local
