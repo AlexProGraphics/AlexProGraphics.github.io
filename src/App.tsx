@@ -96,7 +96,8 @@ function Details({ project: p, lang }: { project: Project; lang: Lang }) {
 }
 function Proof({ lang }: Props) {
   const [stage, setStage] = useState(0),
-    [enhanced, setEnhanced] = useState(false);
+    [enhanced, setEnhanced] = useState(false),
+    [reading, setReading] = useState(false);
   useEffect(() => {
     setEnhanced(true);
   }, []);
@@ -107,11 +108,17 @@ function Proof({ lang }: Props) {
     t("Verificación", "Verification"),
   ];
   return (
-    <div className="proof" data-enhanced={enhanced}>
+    <div className="proof" data-enhanced={enhanced} id="prueba-hermes">
       <div className="proof-head">
         <span>{t("Prueba de imprenta", "Printer’s proof")}</span>
         <span>H—01</span>
       </div>
+      <p className="proof-rule">
+        {t(
+          "El código retira lo privado y conserva el motivo.",
+          "Code removes private content and keeps the reason.",
+        )}
+      </p>
       <div
         className="proof-controls"
         role="group"
@@ -120,8 +127,11 @@ function Proof({ lang }: Props) {
         {labels.map((label, i) => (
           <button
             key={label}
-            aria-pressed={stage === i}
-            onClick={() => setStage(i)}
+            aria-pressed={!reading && stage === i}
+            onClick={() => {
+              setStage(i);
+              setReading(false);
+            }}
           >
             <span>0{i + 1}</span>
             {label}
@@ -133,12 +143,12 @@ function Proof({ lang }: Props) {
           <section
             key={i}
             className={`proof-version version-${i}`}
-            hidden={enhanced && stage !== i}
+            hidden={enhanced && !reading && stage !== i}
             aria-label={labels[i]}
           >
             <div className="proof-meta">
               <span>
-                {t("Consejo · ejemplo ficticio", "Council · fictional example")}
+                {labels[i]} · {t("ejemplo ficticio", "fictional example")}
               </span>
               <span>0{i + 1} / 03</span>
             </div>
@@ -206,15 +216,30 @@ function Proof({ lang }: Props) {
                       "Rule: private notes stay within their private scope.",
                     )
                   : t(
-                      "Rastro conservado: una línea excluida por privacidad.",
-                      "Trace retained: one line excluded for privacy.",
+                      "03 ↳ Línea excluida por privacidad. Motivo conservado, fuera de la agenda final.",
+                      "03 ↳ Line excluded for privacy. Reason retained, outside the final agenda.",
                     )}
             </div>
           </section>
         ))}
       </div>
+      <div className="proof-reading-links">
+        <button onClick={() => setReading(!reading)} aria-expanded={reading}>
+          {reading
+            ? t(
+                "Volver a la prueba interactiva",
+                "Return to the interactive proof",
+              )
+            : t("Leer las tres versiones", "Read all three versions")}
+        </button>
+        <a href="#caso-hermes">{t("Ir al caso", "Go to case")} ↗</a>
+      </div>
       <p className="sr-only" aria-live="polite">
-        {enhanced ? labels[stage] : ""}
+        {enhanced
+          ? reading
+            ? t("Las tres versiones", "All three versions")
+            : labels[stage]
+          : ""}
       </p>
       <div className="proof-foot">
         <span>
@@ -410,7 +435,7 @@ export default function App({ lang }: Props) {
                   "Agents that use tools. Software in production. Evidence you can inspect.",
                 )}
               </p>
-              <a className="text-link" href="#hermes">
+              <a className="text-link" href="#prueba-hermes">
                 {t("Ver Hermes en acción", "See Hermes in action")}
                 <span>↘</span>
               </a>
@@ -454,6 +479,21 @@ export default function App({ lang }: Props) {
               </a>
             ))}
           </div>
+          <details className="work-index" id="indice-casos">
+            <summary>
+              {t("Ver los 7 casos", "View all 7 cases")}
+              <span>↗</span>
+            </summary>
+            <nav aria-label={t("Índice de proyectos", "Project index")}>
+              {["hermes", ...order].map((id, i) => (
+                <a key={id} href={`#${id}`}>
+                  <span>0{i + 1}</span>
+                  {projects.find((p) => p.id === id)!.name}
+                  <span>↗</span>
+                </a>
+              ))}
+            </nav>
+          </details>
         </section>
         <section id="hermes" className="hermes feature-section">
           <div className="section-kicker">
@@ -526,7 +566,9 @@ export default function App({ lang }: Props) {
               </span>
             ))}
           </div>
-          <Details project={hermes} lang={lang} />
+          <div id="caso-hermes">
+            <Details project={hermes} lang={lang} />
+          </div>
           <p className="hermes-related">
             {t("Otro producto, mismo equipo:", "Another product, same team:")}{" "}
             <a href="#gssa">
@@ -675,6 +717,16 @@ export default function App({ lang }: Props) {
               <span className="process-step">
                 03 / {t("La decisión", "The decision")}
               </span>
+              <img
+                src="./process-after.jpg"
+                alt={t(
+                  "Portada real de la propuesta B tras la primera ronda desplegada",
+                  "Actual proposal B cover after the first deployed round",
+                )}
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
               <p>
                 {t("No decorar", "Don’t decorate")}
                 <br />

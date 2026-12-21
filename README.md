@@ -23,6 +23,8 @@ The build prerenders both `dist/index.html` and `dist/en.html`, including the se
 
 ## Isolated public comparison build
 
+Live: https://alejandro-editorial.deed.page/ · English: https://alejandro-editorial.deed.page/en.html . The free host serves static files without login or expiry by policy, adds a small provider mark and injects Cloudflare Insights. No free uptime SLA. The application itself includes no analytics or live API calls. The deployment token is a bot secret and never appears in the site.
+
 ```sh
 npm run build
 node scripts/export-preview.mjs
@@ -32,7 +34,7 @@ Commit `preview/` to this branch. A pinned public URL has this form:
 
 `https://raw.githack.com/AlexProGraphics/AlexProGraphics.github.io/COMMIT/preview/index.html`
 
-For the permanently cached CDN form use `rawcdn.githack.com` with the exact commit. Read [the service documentation](https://raw.githack.com/): a first-time browser visitor must confirm the repository in an external-content notice. This service is free and independent of this session, but has no uptime SLA. No hosting credentials, separate repository, Pages deployment or paid account is needed. Source files and assets use relative paths. English is `en.html` alongside the Spanish entry.
+The raw.githack preview was rejected for delivery because it shows an ad-bearing first-visit interstitial. `preview/` remains a versioned build archive. The primary delivery host is deed.page, not raw.githack. Source files and assets use relative paths. English is `en.html` alongside the Spanish entry.
 
 The Pages workflow only uploads and deploys from `refs/heads/main`; a PR build does not publish. `main` and https://alexprographics.github.io/ are production, not this preview.
 

@@ -11,7 +11,9 @@
 - El borrador final conserva por escrito el motivo de la exclusión. En móvil la nota aparece bajo la línea; no se miniaturiza un pliego horizontal. Reduced motion desactiva animación y scroll suave; el contenido nunca depende de una transición.
 - Preservé la atribución de Hermes Agent a Nous Research. Los números son snapshots de la revisión existente, no mediciones nuevas ni métricas de calidad del LLM; OddsLens mantiene su resultado negativo. Código privado no se enlaza como si fuera público.
 - Solo se extrae del zip privado la captura del portfolio propio `antes-1440-inicio.jpg`. No se incorpora el zip, logs ni capturas ajenas. La pieza pública distingue investigación recibida, concepto y decisiones reales de esta construcción.
-- Hosting de comparación elegido: build estático versionado en `preview/`, servido por raw.githack / su CDN desde la rama o un commit. Servicio gratuito sin cuenta ni claves; no usa GitHub Pages ni depende de esta VM. Su documentación declara caché CDN permanente por URL y ausencia de SLA. El navegador anónimo mostró un aviso externo con publicidad y «Open the page» antes de abrir el portfolio, sin registro; esa fricción se comunica y no se oculta. No se promete disponibilidad perpetua ni se recomienda como hosting de producción definitivo.
+- Hosting inicial descartado: raw.githack / su CDN desde un commit mostró un aviso con publicidad y «Open the page» al navegador anónimo. No se entrega ese enlace como experiencia principal.
+- Hosting final elegido: deed.page, build estático publicado mediante su API documentada, plan gratuito, sin registro, gasto o caducidad declarada; independiente de GitHub Pages y esta VM. Chrome incógnito abrió directamente el portfolio. Acepté su pequeña marca gratuita; se reserva espacio para que no tape contacto. No hay SLA gratuito ni promesa de disponibilidad perpetua. El token de publicación se guarda como secreto del bot, nunca en git ni en la web.
+- La aplicación no incorpora analítica, pero el hosting sí inyecta Cloudflare Insights al cargar (observado en navegador). La prueba de Hermes no hace peticiones; no se presenta el alojamiento como «sin analítica».
 - Metadatos `noindex,nofollow` para no competir con la web vigente; rutas relativas para poder servir en un subdirectorio. No se modifica el dominio de producción.
 - Eliminé las dependencias del concepto antiguo que ya no se usan (canvas, motion, Tailwind, iconos y fuentes sans/mono). Se usan React, CSS y SVG propio.
 
@@ -31,3 +33,11 @@ Rendimiento y Safari en un iPhone físico, recepción real del correo (no se env
 El agente confirmó ES/EN a 1440 y 390 en incógnito y acceso a Hermes. Vio el descendente de «código» demasiado cerca de la siguiente línea y una posible toma a medio movimiento en «verifica». Aumenté el interlineado y retiré la máscara de entrada: animar no debe recortar texto ni siquiera durante el movimiento. El pase se interrumpió para corregir dos hallazgos del PR (idioma en servidor de desarrollo e impresión de fichas cerradas); no se cuenta como ronda terminada.
 
 Las tres rondas completas se registran al ejecutarlas.
+
+### Ronda 1 — c567449, desplegada en deed.page
+
+- Matriz ES/EN a 1440×900 y 390×844, acceso anónimo directo. Siete casos, tres estados, lectura sin JS, teclado móvil, reduced motion y ausencia de overflow comprobados. Sin errores de consola ni peticiones fallidas. Sin envíos: cambiar de estado no generó peticiones.
+- Fallo: la marca del proveedor interceptaba GitHub a 390. Corregido moviendo el enlace a la izquierda y añadiendo margen inferior real; se vuelve a comprobar en ronda 2.
+- booleanSequence: se explicita la regla antes de pulsar. Grids: `03 ↳` conserva una marca de la línea retirada fuera de la agenda aprobada. 6G: la portada lleva al pliego, no al inicio del reportaje. Quynh: índice de siete casos accesible desde portada. 197: lectura de las tres versiones y enlace directo al caso; hojas estáticas con nombres distintos.
+- Se añade la captura real propia de esta ronda como después en el colofón; el antes sigue siendo la web anterior. No se publican capturas de referencia.
+- Capturas, informe y grabación se entregaron en el chat. Grabación: https://app.devin.ai/sessions/fa965ddaa95a4c10bd7638d3408f8ff0?testRecording=4cb171fa-bd4b-4142-8ee4-926e615204be .
