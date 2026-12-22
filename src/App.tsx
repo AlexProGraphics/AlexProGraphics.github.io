@@ -153,12 +153,15 @@ export default function App() {
   const [horizon, setHorizon] = useState(42)
   const [filter, setFilter] = useState<WorkFilter>('all')
   const t = (s: Bilingual) => s[lang]
-  const toggleLang = () => setLang(l => l === 'es' ? 'en' : 'es')
+  const toggleLang = () => {
+    const next = lang === 'es' ? 'en' : 'es'
+    setLang(next)
+    try { localStorage.setItem('portfolio-lang', next) } catch { /* Storage may be unavailable in privacy mode. */ }
+    const url = new URL(location.href)
+    if (url.searchParams.has('lang')) { url.searchParams.set('lang', next); history.replaceState(null, '', url) }
+  }
   useEffect(() => {
     document.documentElement.lang = lang
-    try { localStorage.setItem('portfolio-lang', lang) } catch { /* Storage may be unavailable in privacy mode. */ }
-    const url = new URL(location.href)
-    if (url.searchParams.has('lang')) { url.searchParams.set('lang', lang); history.replaceState(null, '', url) }
   }, [lang])
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!project) setPalette(p => !p) } }
