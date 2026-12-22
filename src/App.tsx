@@ -465,7 +465,7 @@ export default function App({ lang }: Props) {
                 {t("Ver Hermes en acción", "See Hermes in action")}
                 <span>↘</span>
               </a>
-              <a className="hero-index-link" href="#indice-casos">
+              <a className="hero-index-link" href="#indice-casos" onClick={() => { const index = document.getElementById("indice-casos"); if (index instanceof HTMLDetailsElement) index.open = true; }}>
                 {t("Ver los 7 casos", "View all 7 cases")}
                 <span>↘</span>
               </a>
