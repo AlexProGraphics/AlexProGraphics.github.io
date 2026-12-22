@@ -1,6 +1,40 @@
 export type Lang = 'es' | 'en'
 export type Bilingual = { es: string; en: string }
 export const bi = (es: string, en: string): Bilingual => ({ es, en })
+
+export const deploymentProfile = {
+  headline: 'AI Deployment Strategist',
+  roles: 'Forward Deployed Engineer (FDE) · Applied AI',
+  impacts: [
+    {
+      title: bi('De 200 a 35.000+ ingenieros', 'From 200 to 35,000+ engineers'),
+      detail: bi('Despliegue en producción de agentes de programación (Devin y Windsurf) en 20 entidades de un banco global.', 'Production rollout of coding agents (Devin and Windsurf) across 20 entities at a global bank.'),
+    },
+    {
+      title: bi('Estándar global de AI-SDLC', 'Global AI-SDLC Standard'),
+      detail: bi('Contribución al estándar para integrar la IA de forma nativa en CI/CD en todas las fases del ciclo de desarrollo.', 'Contributed to the standard for embedding AI natively in CI/CD at every phase of the software development lifecycle.'),
+    },
+    {
+      title: bi('Plataforma de IA agéntica de 40 M€', 'EUR 40M agentic AI platform'),
+      detail: bi('Plataforma empresarial en producción con marcos de medición del valor.', 'Enterprise platform in production with value-measurement frameworks.'),
+    },
+    {
+      title: bi('Agentes LLM en el sector energético', 'LLM agents in the energy sector'),
+      detail: bi('Agentes en producción para búsqueda documental, automatización de aprobaciones y extracción de información en una empresa de servicios energéticos.', 'Agents in production at an energy utility for document search, approval automation and information extraction.'),
+    },
+  ],
+  skills: bi('Integración en producción, gobernanza, evaluación y KPIs, adopción ejecutiva e IA soberana con modelos de pesos abiertos.', 'Production integration, governance, evaluation and KPIs, executive adoption, and sovereign AI with open-weight models.'),
+  education: [
+    bi('Ingeniería de Telecomunicación · UPM', 'Telecommunications Engineering · UPM'),
+    bi('Máster en Tech Strategy, AI & Cloud · ISDI Business School', 'Master in Tech Strategy, AI & Cloud · ISDI Business School'),
+  ],
+  kit: {
+    name: 'mistral-banking-sdlc-kit',
+    stack: 'Mistral Vibe 2.0 + Devstral Small 2 + MCP',
+    status: bi('Próximamente', 'Coming soon'),
+  },
+}
+
 export type Project = {
   id: string; name: string; category: Bilingual; description: Bilingual;
   stack: string[]; metric: Bilingual; metricLabel: Bilingual; color: string;
