@@ -2,6 +2,21 @@
 
 An OLED-dark, bilingual command desk for a Forward Deployed Engineer. Built with Vite, React, TypeScript, Tailwind CSS v4 and Framer Motion. No backend, analytics, external fonts, API keys or runtime services.
 
+## AI Deployment Strategist · Forward Deployed Engineer (FDE) · Applied AI
+
+[English deployment profile](https://alexprographics.github.io/deployment-strategist/) · [GitHub](https://github.com/AlexProGraphics) · [LinkedIn](https://www.linkedin.com/in/alejandro-mu%C3%B1oz-de-la-morena-000b83177)
+
+Alejandro Muñoz de la Morena · Madrid, Spain · English C1 · Analyst, AI & Technology Strategy at Accenture since March 2024.
+
+- Production rollout of coding agents (Devin and Windsurf) from 200 to 35,000+ engineers across 20 entities at a global bank.
+- Contributed to the Global AI-SDLC Standard, embedding AI natively in CI/CD at every phase of the software development lifecycle.
+- EUR 40M agentic AI platform in production with value-measurement frameworks.
+- LLM agents in production at an energy utility for document search, approval automation, and information extraction.
+
+**Focus:** Production integration, governance, evaluation and KPIs, executive adoption, and sovereign AI with open-weight models.
+
+**Education:** Telecommunications Engineering (UPM) and Master in Tech Strategy, AI & Cloud (ISDI Business School).
+
 ## Develop
 
 ```sh
@@ -27,7 +42,7 @@ npm run preview
 3. Merge the portfolio PR into `main`. `.github/workflows/deploy.yml` builds and deploys `dist/` using the Pages environment. Pull requests only build; they never deploy.
 4. Confirm the Pages deployment at `https://alexprographics.github.io/` before sharing it.
 
-The Vite base path is `/` because this is a user site, not a project subpath. All navigation uses section anchors; no SPA route rewrites are needed. The canonical URL, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
+Vite builds both the portfolio and `/deployment-strategist/` as standalone HTML entry points with relative asset paths. No SPA route rewrites are needed. The canonical URLs, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
 
 ## Content and interaction
 
