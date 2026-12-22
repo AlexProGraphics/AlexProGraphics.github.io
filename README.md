@@ -1,45 +1,51 @@
-# Alejandro Muñoz de la Morena · Portfolio
+# Propuesta C · La web se usa
 
-An OLED-dark, bilingual command desk for a Forward Deployed Engineer. Built with Vite, React, TypeScript, Tailwind CSS v4 and Framer Motion. No backend, analytics, external fonts, API keys or runtime services.
+Rediseño bilingüe del portfolio de Alejandro Muñoz de la Morena. Una mesa de encargos guionizados conecta cada necesidad con evidencia de sus siete proyectos. Amarillo ficha, tinta azul, Bricolage Grotesque y Atkinson Hyperlegible (OFL, autoalojadas).
 
-## Develop
+## Desarrollo
 
 ```sh
 nvm use
 npm ci
 npm run dev
-```
-
-Node 24 is pinned in `.nvmrc`. Open the localhost URL printed by Vite.
-
-```sh
 npm run check
 npm run build
 npm run preview
 ```
 
-`dist/` is the production output. The build includes TypeScript's strict checks. Dependencies are pinned by `package-lock.json`. There are no pre-commit hooks.
+Node 24 está fijado en `.nvmrc`. No hay hooks de pre-commit. El build pre-renderiza `index.html` (ES) y `en.html` (EN); los siete casos y los tres guiones funcionan sin JavaScript. En ese modo se ocultan los controles inertes. El controlador de la demo se hidrata sin pedir servicios externos. ES/EN persiste solo si el navegador permite almacenamiento local.
 
-## Publish to GitHub Pages
+## Publicación aislada
 
-1. Use the repository `AlexProGraphics/AlexProGraphics.github.io` with `main` as the default branch.
-2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-3. Merge the portfolio PR into `main`. `.github/workflows/deploy.yml` builds and deploys `dist/` using the Pages environment. Pull requests only build; they never deploy.
-4. Confirm the Pages deployment at `https://alexprographics.github.io/` before sharing it.
+Preview: **https://alejandro-la-web-se-usa.deed.page/**. Publicado en el plan gratuito de [deed.page](https://deed.page/) como archivos estáticos, sin cuenta, sin gasto y sin caducidad solicitada (`permanent: true` en la respuesta). No depende de la VM ni de una sesión de Devin. El proveedor no garantiza permanencia ni SLA en el plan gratuito y añade una marca fija que puede solapar texto durante el scroll. No se ha ocultado la marca. El alojamiento también añade su propia analítica; la demo no envía encargos ni recoge telemetría de sus controles.
 
-The Vite base path is `/` because this is a user site, not a project subpath. All navigation uses section anchors; no SPA route rewrites are needed. The canonical URL, sitemap and Open Graph image use the production hostname. The 1200×630 PNG at `public/og-image.png` is suitable for LinkedIn. After publishing, request a fresh scrape with LinkedIn's Post Inspector if an old preview is cached.
+Se descartaron `raw.githack.com` y `rawcdn.githack.com`: devuelven 200 a curl, pero anteponen un aviso antipishing publicitario en una primera navegación de Chrome. La URL final se comprobó en contextos anónimos limpios a 1440 y 390 px.
 
-## Content and interaction
+Para empaquetar una actualización:
 
-- `src/data.ts`: projects, verified evidence, architecture, engineering decisions and ES/EN copy.
-- `src/App.tsx`: layout, project filters, modal case studies and command palette.
-- `src/ForecastCanvas.tsx`: original Canvas 2D probabilistic visualization. **Synthetic illustration, not live market data or measured model performance.** Cursor position changes the crosshair and uncertainty band; the range slider changes its spread.
-- `src/styles.css`: visual tokens and responsive layouts.
+```sh
+npm run build
+tar -C dist -czf portfolio-c.tar.gz .
+```
 
-Spanish is the default language; the ES/EN toggle persists locally, and `?lang=en` or `?lang=es` overrides the saved preference. `⌘K` / `Ctrl+K` opens accent-insensitive command search; arrows and Enter select; Escape closes. Case studies use native modal dialogs with explicit focus containment and restoration. Reduced-motion preferences skip scroll fades and keep the chart static (without a pause control). Pausing preserves the exact animation frame. Canvas rendering is DPR-capped at 2, responds to DPR changes, and suspends its animation loop offscreen or in hidden tabs. Explore illustrative P10/P50/P90 values with a mouse, horizontal touch drag, or the arrow/Home/End keys. Mobile has 44px controls and the same case-study content.
+La API documentada de deed.page acepta el tar.gz mediante `PUT /v1/sites?slug=alejandro-la-web-se-usa` con `Content-Type: application/gzip` y el token de mantenimiento en `Authorization: Bearer`. El token está guardado como secreto del bot, nunca en el repositorio, HTML ni JavaScript. Actualizar el mismo slug conserva la URL. No activar expiración, galería pública ni funciones de pago.
 
-### Evidence and privacy
+No se modifica `main` ni se fusiona este PR. El workflow de Pages comprueba explícitamente `refs/heads/main` para subir y desplegar artefactos, también en ejecución manual. Un PR solo compila. Los recursos usan rutas relativas. La propuesta lleva `noindex,nofollow`; no compite con el sitio de producción.
 
-Project figures are a snapshot of the supplied repository review, not live metrics. CI coverage thresholds are distinguished from measured coverage. OddsLens explicitly reports its negative result. Frontera is not advertised as available on the App Store. All code repositories are currently private; cards open public case-study content rather than 404 repository URLs. Frontera links to its support website and GSSA 151 to its public product (internal features may require authentication). Card diagrams are conceptual, not product screenshots or actual ledger records. No personal user data is included.
+## Contenido, privacidad y decisiones
 
-Contact uses the supplied email `amdelamorena@gmail.com` and the verified GitHub profile. No LinkedIn address is invented. The Open Graph image is a committed static asset; the normal Node build does not require Python or an image service.
+- `src/data.ts` conserva íntegros los siete casos públicos y sus dos idiomas: problema, arquitectura, decisiones, evidencia y enlaces.
+- Hermes tiene sección propia y es el primer encargo; GridEdge, Forecast Engine y webx son rutas de evidencia de primer nivel.
+- La demo usa fixtures locales ficticios. No usa API de negocio, IA real, envíos, cuentas ni código privado. Los pasos avanzan por decisión del visitante, sin esperas ficticias. Leer el resultado es una ruta aparte: no avanza la verificación ni crea un comprobante.
+- Se elimina la propuesta con nota privada, dato posterior al corte o fuente inexistente antes del comprobante. Esto ilustra una política: no ejecuta validadores del sistema real.
+- Las fichas tienen enlaces hash estables, detalles nativos y vuelta al expediente. Foco visible y movimiento reducido sin interpolaciones; no se secuestra el scroll.
+- La pieza de proceso publica solo la captura del portfolio propio anterior. No se publica ninguna captura de webs ajenas del archivo privado.
+- Solo quedan los marcadores de trayectoria ES/EN y URL de LinkedIn, que permanece como texto no interactivo. Email y GitHub conservan los contactos públicos.
+
+## Verificación
+
+Tres rondas de crítica sobre el despliegue a 1440 y 390 px, comparadas con booleanSequence, Grids, 6G Studio, Quynh Folio y 197 Historias. Los cambios fueron contraste del guion, marca retenido/retirado, encuadre móvil con fase visible, separación lectura/verificación y retorno de foco al cerrar el comprobante. Se recorrieron los tres encargos en ES/EN a ambos tamaños; la última revisión repitió Hermes y los comportamientos modificados. Se comprobó la lectura sin JS, impresión de casos cerrados, fragmentos malformados, teclado y movimiento reducido. No se probó Safari, lector de pantalla, móvil físico ni fluidez en hardware móvil real. Las comparaciones usan el dossier de investigación, no una segunda auditoría de los cinco sitios ajenos.
+
+## Evidencia que no debe malinterpretarse
+
+Hermes: 178 pruebas en revisión local, 3 omitidas; CI sin red/envíos y sin despliegue al VPS. Forecast Engine: 429 tests, 57 anti-leakage y 81,7 % registrado, no contador en vivo. GridEdge: el 80 % es umbral CI, no cobertura medida. OddsLens: resultado negativo frente a Pinnacle. Frontera: iOS en desarrollo, no disponibilidad en App Store. webx no tiene repositorio público independiente. GSSA 151 es un producto distinto de Hermes.
