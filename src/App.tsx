@@ -426,6 +426,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   ) : (
                     <button
                       className="button navy"
+                      id="receipt-toggle"
                       onClick={() => {
                         if (!showReceipt) frameMobile("comprobante");
                         setShowReceipt((v) => !v);
@@ -473,7 +474,13 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       className="receipt-close plain-button"
                       onClick={() => {
                         setShowReceipt(false);
-                        frameMobile("expediente");
+                        if (window.matchMedia("(max-width: 700px)").matches) {
+                          frameMobile("expediente");
+                        } else {
+                          requestAnimationFrame(() =>
+                            document.getElementById("receipt-toggle")?.focus(),
+                          );
+                        }
                       }}
                     >
                       {t("Volver al expediente", "Back to case file")} ↑
@@ -809,8 +816,8 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
               <div className="critique-log">
                 <p>
                   {t(
-                    "La prueba anónima descartó un CDN con aviso publicitario. Ronda 1: contraste del guion y dato rechazado visible. Ronda 2: fase y salida dentro del encuadre móvil; leer el resultado ya no simula haberlo verificado. Cada cambio nace de recorrer la web a 1440 y 390 px.",
-                    "Anonymous testing rejected a CDN with an advertising gate. Round 1: script contrast and visible rejected data. Round 2: mobile framing includes the stage and exit; reading a result no longer pretends to verify it. Each change comes from walking the site at 1440 and 390 px.",
+                    "La prueba anónima descartó un CDN con aviso publicitario. Ronda 1: contraste y dato rechazado visible. Ronda 2: leer el resultado no equivale a verificar. Ronda 3: se recorrieron los tres encargos en ambos idiomas; se ajustaron la retícula móvil y el retorno del foco. Escritorio a 1440 px y móvil a 390 px en cada ronda.",
+                    "Anonymous testing rejected a CDN with an advertising gate. Round 1: contrast and visible rejected data. Round 2: reading is not verification. Round 3: all three briefs were walked in both languages; the mobile grid and focus return were adjusted. Desktop at 1440 px and mobile at 390 px in every round.",
                   )}
                 </p>
               </div>
