@@ -22,3 +22,51 @@ html{scroll-padding-top:20px}section,article,div[id]{scroll-margin-top:22px}.sit
 }
 @media(max-width:360px){.site-header nav{gap:10px}.brand{font-size:9px}.language a{min-width:23px}h1{font-size:66px}.hero-actions{gap:10px}.lab-heading h2{font-size:24px}.simulation-label{max-width:110px}.station-selector button{font-size:7px}.task-choice button,.run-button{font-size:8px}.trial-controls{gap:4px}.bench-heading{grid-template-columns:19px 1fr 85px;column-gap:10px}.bench-heading h3{font-size:31px}.bench-mark>span{font-size:25px}.mark-oddslens>span{font-size:20px}.contact h2{font-size:45px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}.webgl-layer{display:none}}
+
+/* R01: readable evidence, progressive controls, stable keyboard focus. */
+.lab-heading .small-label{font-size:11px;letter-spacing:.06em}
+.scene-state{font-size:11px;letter-spacing:.035em;top:16px;bottom:auto;padding:7px 9px;background:var(--paper);border:1px solid var(--line)}
+.is-blocked .scene-state{border-color:var(--clay)}
+.trial-result:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.static-explanation{padding:16px 0;font-size:14px;line-height:1.7;color:var(--teal)}
+.lab[data-interactive=true] .static-explanation{display:none}
+.lab[data-interactive=false] :is(.station-selector,.station-caption,.trial-controls,.trial-result){display:none}
+.run-button[aria-disabled=true]{cursor:wait;opacity:.7}
+.station-selector button{font-size:12px}
+.station-caption,.private-switch,.task-choice button,.run-button,.trial-result p,.draft-output,.trace,.text-button{font-size:13px}
+.trial-result strong{font-size:14px}
+.station-caption{min-height:60px}
+.trial-result p{line-height:1.7}
+.trace summary{font-size:12px}
+.case-content p,.architecture li,.case-decisions ul,.case-evidence ul,.feature-copy>p,.bench-heading>p{font-size:14px}
+.process-intro>p,.process-grid figcaption>p,.critique-log>p,.critique-log li>p,.process-after p,.references ul,.about>div>p{font-size:14px}
+body{padding-bottom:76px}
+@media(max-width:760px){
+  .hero{padding-top:20px;gap:22px}
+  h1{font-size:52px;margin:16px 0 14px}
+  .desktop-break{display:none}
+  .hero-description{font-size:13px;line-height:1.7;max-width:320px}
+  .hero-actions{margin-top:15px;gap:16px}
+  .lab{padding-top:18px;display:flex;flex-direction:column}
+  .lab-heading{order:0}
+  .lab-heading .small-label{font-size:10px;letter-spacing:.05em}
+  .scene-state{font-size:9px;top:12px;bottom:auto}
+  .static-explanation{order:1}
+  .machine-view{order:2;height:220px;margin-top:2px}
+  .station-selector{order:3}
+  .trial-controls{order:4;margin-top:12px;grid-template-columns:auto 1fr}
+  .run-button{grid-column:1;grid-row:1;text-align:left;min-width:119px;font-size:12px}
+  .task-choice{grid-column:2;grid-row:1}
+  .task-choice button{font-size:11px;min-height:44px}
+  .private-switch{font-size:12px;min-height:44px}
+  .trial-result{order:5;font-size:13px}
+  .station-caption{order:6;font-size:12px;min-height:0;padding:16px 0 4px}
+  .trace{order:7}
+  .station-selector button{font-size:10px;min-height:50px}
+  .trial-result strong{font-size:14px}
+  .trial-result p,.draft-output,.text-button,.trace-columns{font-size:13px}
+  .trace summary{font-size:12px}
+  .case-content p,.architecture li,.case-decisions ul,.case-evidence ul,.feature-copy>p,.bench-heading>p{font-size:14px;line-height:1.8}
+  .hermes-intro p,.about>div>p,.process-intro>p,.process-grid figcaption>p,.critique-log>p,.critique-log li>p,.process-after p,.references ul,.concept-sheet>p{font-size:14px;line-height:1.8}
+  .case-evidence a,.case-details>summary,.bench .case-details>summary,.references summary,.references>p{font-size:12px}
+}

@@ -6,6 +6,7 @@ export default function Workshop({ machine }: { machine: Machine }) {
   const host = useRef<HTMLDivElement>(null)
   const update = useRef<((state: Machine) => void) | null>(null)
   const [ready, setReady] = useState(false)
+  const latestMachine = useRef(machine)
   useEffect(() => {
     const element = host.current!
     let dispose = () => {}
@@ -21,7 +22,7 @@ export default function Workshop({ machine }: { machine: Machine }) {
           const scene = mountWorkshop(element, () => setReady(true))
           dispose = scene.dispose
           update.current = scene.update
-          scene.update(machine)
+          scene.update(latestMachine.current)
         } catch { /* Original SVG remains readable; no blank/error screen. */ }
       }).catch(() => {})
     }, { rootMargin: '100px' })
@@ -30,6 +31,6 @@ export default function Workshop({ machine }: { machine: Machine }) {
     // Scene lifetime is independent of task state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => { update.current?.(machine) }, [machine])
+  useEffect(() => { latestMachine.current = machine; update.current?.(machine) }, [machine])
   return <div ref={host} className={`webgl-layer ${ready ? 'ready' : ''}`} aria-hidden="true"/>
 }
