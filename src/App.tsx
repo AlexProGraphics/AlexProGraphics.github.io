@@ -167,6 +167,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
             href="./index.html?lang=es"
             aria-current={lang === "es" ? "page" : undefined}
             onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               switchLang("es");
             }}
@@ -178,6 +179,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
             href="./en.html?lang=en"
             aria-current={lang === "en" ? "page" : undefined}
             onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               switchLang("en");
             }}
