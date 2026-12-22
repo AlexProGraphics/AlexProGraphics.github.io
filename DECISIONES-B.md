@@ -24,7 +24,7 @@
 
 ## Pendiente de verificar fuera de esta VM
 
-Rendimiento y Safari en un iPhone físico, recepción real del correo (no se envía ninguno), disponibilidad futura del CDN y funciones internas de productos privados. La emulación no equivale a una prueba de hardware real.
+Rendimiento y Safari en un iPhone físico, lector de pantalla real, paginación PDF final, recepción real del correo (no se envía ninguno), disponibilidad futura del hosting y funciones internas de productos privados. La emulación no equivale a una prueba de hardware real.
 
 ## Críticas a 1440 y 390
 
@@ -41,3 +41,11 @@ Las tres rondas completas se registran al ejecutarlas.
 - booleanSequence: se explicita la regla antes de pulsar. Grids: `03 ↳` conserva una marca de la línea retirada fuera de la agenda aprobada. 6G: la portada lleva al pliego, no al inicio del reportaje. Quynh: índice de siete casos accesible desde portada. 197: lectura de las tres versiones y enlace directo al caso; hojas estáticas con nombres distintos.
 - Se añade la captura real propia de esta ronda como después en el colofón; el antes sigue siendo la web anterior. No se publican capturas de referencia.
 - Capturas, informe y grabación se entregaron en el chat. Grabación: https://app.devin.ai/sessions/fa965ddaa95a4c10bd7638d3408f8ff0?testRecording=4cb171fa-bd4b-4142-8ee4-926e615204be .
+
+### Ronda 2 — 43903e3, desplegada en deed.page
+
+- El primer intento se pausó para corregir un hallazgo de accesibilidad y no se contó: el botón de lectura estaba después de las hojas que revelaba; se movió antes y se añadió `aria-controls`.
+- La ronda completa posterior recorrió ES/EN a 1440×900 y 390×844. GitHub abrió de forma natural en los cuatro escenarios, sin esquivar la marca. Lectura, retorno, foco y scroll conservados; siete anclas, fichas y fallback sin JS válidos. Sin overflow, texto cortado, errores de consola ni peticiones fallidas.
+- booleanSequence y Grids: el motivo aún parecía nota al pie frente al aprobado. Se convierte en comprobante `03 / Motivo conservado`, en tinta y con doble regla, legible también sin color. 197: títulos distintos por versión para reconocer las hojas. 6G: se mantiene comprobante ancho en móvil. Quynh: contacto e índice ya directos, sin añadir navegación redundante.
+- Se documentan las dos críticas y cambios concretos en el cuaderno público, además del registro de entrega. Capturas propias; no se publica material de las referencias.
+- Grabación: https://app.devin.ai/sessions/fa965ddaa95a4c10bd7638d3408f8ff0?testRecording=b9393b03-32f7-49b3-a543-89ef0cff78d0 .

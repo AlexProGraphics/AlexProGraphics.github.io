@@ -490,6 +490,54 @@ footer[id] {
   color: var(--red);
   padding: 16px 0 3px;
 }
+.retained-receipt {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 20px;
+  border-top: 3px double var(--ink);
+  margin-top: 24px;
+  padding-top: 15px;
+  color: var(--ink);
+}
+.retained-receipt > span {
+  font-size: 12px;
+  padding-top: 3px;
+}
+.retained-receipt strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.retained-receipt p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.retained-receipt small {
+  display: block;
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .retained-receipt {
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+  .retained-receipt strong {
+    font-size: 15px;
+    letter-spacing: 0.035em;
+  }
+  .retained-receipt p {
+    font-size: 14px;
+  }
+  .retained-receipt small {
+    font-size: 10px;
+  }
+}
 .approved-mark > span {
   font-size: 50px;
 }

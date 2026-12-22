@@ -139,9 +139,16 @@ function Proof({ lang }: Props) {
         ))}
       </div>
       <div className="proof-reading-links">
-        <button onClick={() => setReading(!reading)} aria-expanded={reading} aria-controls="proof-versions">
+        <button
+          onClick={() => setReading(!reading)}
+          aria-expanded={reading}
+          aria-controls="proof-versions"
+        >
           {reading
-            ? t("Volver a la prueba interactiva", "Return to the interactive proof")
+            ? t(
+                "Volver a la prueba interactiva",
+                "Return to the interactive proof",
+              )
             : t("Leer las tres versiones", "Read all three versions")}
         </button>
         <a href="#caso-hermes">{t("Ir al caso", "Go to case")} ↗</a>
@@ -160,7 +167,13 @@ function Proof({ lang }: Props) {
               </span>
               <span>0{i + 1} / 03</span>
             </div>
-            <h3>{t("Orden del día.", "The agenda.")}</h3>
+            <h3>
+              {i === 0
+                ? t("Orden del día.", "The agenda.")
+                : i === 1
+                  ? t("En corrección.", "In correction.")
+                  : t("Agenda válida.", "Valid agenda.")}
+            </h3>
             <p className="agenda-line">
               <span>01</span>
               {t(
@@ -212,22 +225,38 @@ function Proof({ lang }: Props) {
                 </div>
               </div>
             )}
-            <div className="proof-verdict">
-              {i === 0
-                ? t(
-                    "Propuesto por el modelo ≠ listo para enviar.",
-                    "Proposed by a model ≠ ready to send.",
-                  )
-                : i === 1
+            {i === 2 ? (
+              <aside className="retained-receipt">
+                <span>03</span>
+                <div>
+                  <strong>{t("Motivo conservado", "Reason retained")}</strong>
+                  <p>
+                    {t(
+                      "Nota privada excluida del canal compartido.",
+                      "Private note excluded from the shared channel.",
+                    )}
+                  </p>
+                  <small>
+                    {t(
+                      "Rastro de revisión. No forma parte de la agenda.",
+                      "Review trace. Not part of the agenda.",
+                    )}
+                  </small>
+                </div>
+              </aside>
+            ) : (
+              <div className="proof-verdict">
+                {i === 0
                   ? t(
-                      "Regla: las notas privadas no salen del ámbito privado.",
-                      "Rule: private notes stay within their private scope.",
+                      "Propuesto por el modelo ≠ listo para enviar.",
+                      "Proposed by a model ≠ ready to send.",
                     )
                   : t(
-                      "03 ↳ Línea excluida por privacidad. Motivo conservado, fuera de la agenda final.",
-                      "03 ↳ Line excluded for privacy. Reason retained, outside the final agenda.",
+                      "Regla: las notas privadas no salen del ámbito privado.",
+                      "Rule: private notes stay within their private scope.",
                     )}
-            </div>
+              </div>
+            )}
           </section>
         ))}
       </div>
@@ -768,8 +797,8 @@ export default function App({ lang }: Props) {
               </p>
               <p>
                 {t(
-                  "Las rondas de crítica y sus cambios comprobados se documentan en el registro de entrega del PR.",
-                  "Critique rounds and their verified changes are documented in the PR delivery log.",
+                  "Primera crítica: despejar GitHub de la marca del hosting y hacer visible la regla. Segunda: conservar el foco al leer las tres versiones y convertir el motivo en comprobante. Cada cambio se contrasta en la web desplegada a 1440 y 390 px, en ambos idiomas.",
+                  "First critique: clear GitHub from the hosting badge and expose the rule. Second: preserve focus while reading all three versions and turn the reason into a receipt. Each change is compared on the deployed site at 1440 and 390 px, in both languages.",
                 )}
               </p>
             </div>
