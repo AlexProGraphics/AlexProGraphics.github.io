@@ -6,6 +6,7 @@ import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import App from "./App";
 import type { Lang } from "./data";
 import "./styles.css";
+document.documentElement.classList.add("js");
 hydrateRoot(
   document.getElementById("root")!,
   <React.StrictMode>

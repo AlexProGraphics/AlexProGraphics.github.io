@@ -189,7 +189,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
             </span>
           </div>
           <div className="hero-grid">
-            <div>
+            <div className="hero-intro">
               <h1>
                 {t("Menos promesas.", "Fewer promises.")}
                 <br />
@@ -201,10 +201,15 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   "I build agent teams for real work. AI systems in production, with tools, judgment and verification.",
                 )}
               </p>
-              <a className="hero-cta" href="#mesa">
-                {t("Ponlos a trabajar", "Put them to work")}{" "}
-                <span aria-hidden="true">↓</span>
-              </a>
+              <div className="hero-actions">
+                <a className="hero-cta" href="#mesa">
+                  {t("Ponlos a trabajar", "Put them to work")}{" "}
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a className="hero-work-link" href="#trabajo">
+                  {t("Ver los 7 casos", "See all 7 cases")} ↗
+                </a>
+              </div>
             </div>
             <aside className="hero-note">
               <div className="note-corner" />
@@ -357,6 +362,17 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   id="paso-actual"
                   tabIndex={-1}
                 >
+                  <div className="stage-phase">
+                    0{phase + 1} / 04 ·{" "}
+                    {
+                      [
+                        t("Plan", "Plan"),
+                        t("Herramientas", "Tools"),
+                        t("Comprobación", "Check"),
+                        t("Respuesta", "Response"),
+                      ][phase]
+                    }
+                  </div>
                   <div
                     className={`status ${step === 2 ? "blocked" : ""}`}
                     aria-live="polite"
@@ -423,16 +439,21 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                     </button>
                   )}
                   {step < 4 ? (
-                    <button
+                    <a
                       className="plain-button"
-                      onClick={() => {
-                        setStep(4);
-                        setShowReceipt(true);
-                        frameMobile("comprobante");
+                      href="#resultado-guion"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        const result = document.getElementById(
+                          "resultado-guion",
+                        ) as HTMLDetailsElement;
+                        result.open = true;
+                        result.scrollIntoView({ block: "start" });
+                        result.focus({ preventScroll: true });
                       }}
                     >
-                      {t("Ver resultado ahora", "See result now")}
-                    </button>
+                      {t("Leer resultado del guion", "Read scripted result")}
+                    </a>
                   ) : (
                     <button
                       className="plain-button"
@@ -448,6 +469,15 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                 </div>
                 {showReceipt && receipt && (
                   <div className="receipt" id="comprobante" tabIndex={-1}>
+                    <button
+                      className="receipt-close plain-button"
+                      onClick={() => {
+                        setShowReceipt(false);
+                        frameMobile("expediente");
+                      }}
+                    >
+                      {t("Volver al expediente", "Back to case file")} ↑
+                    </button>
                     <div className="receipt-top">
                       <span className="eyebrow">
                         {t("COMPROBANTE DE EJECUCIÓN", "EXECUTION RECEIPT")}
@@ -506,26 +536,56 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   </div>
                 )}
               </div>
+              <details
+                className="quick-result"
+                id="resultado-guion"
+                tabIndex={-1}
+              >
+                <summary>
+                  {t("Leer resultado del guion", "Read scripted result")}
+                </summary>
+                <span className="eyebrow">
+                  {t(
+                    "SOLO LECTURA · NO CAMBIA EL EXPEDIENTE",
+                    "READ ONLY · DOES NOT CHANGE THE CASE FILE",
+                  )}
+                </span>
+                <h4>{current.result[lang]}</h4>
+                <p>{current.steps[4].body[lang]}</p>
+                <p>{current.limit[lang]}</p>
+                <a className="text-link" href="#expediente">
+                  {t(
+                    "Volver al expediente sin avanzar",
+                    "Return without advancing",
+                  )}{" "}
+                  ↑
+                </a>
+              </details>
               <details className="static-trace">
                 <summary>
                   {t(
-                    "Leer el guion completo sin interactuar",
-                    "Read the full script without interacting",
+                    "Leer los tres guiones completos sin interactuar",
+                    "Read all three scripts without interacting",
                   )}
                 </summary>
-                <ol>
-                  {current.steps.map((s, i) => (
-                    <li key={i}>
-                      <strong>{s.title[lang]}</strong> {s.body[lang]}
-                    </li>
-                  ))}
-                </ol>
-                <p>{current.limit[lang]}</p>
-                {current.projects.map((id) => (
-                  <a className="text-link" key={id} href={`#${id}`}>
-                    {t("Ver caso real", "Read real case")}:{" "}
-                    {projects.find((p) => p.id === id)?.name} ↗
-                  </a>
+                {scenarios.map((script) => (
+                  <section key={script.id}>
+                    <h4>{script.title[lang]}</h4>
+                    <ol>
+                      {script.steps.map((s, i) => (
+                        <li key={i}>
+                          <strong>{s.title[lang]}</strong> {s.body[lang]}
+                        </li>
+                      ))}
+                    </ol>
+                    <p>{script.limit[lang]}</p>
+                    {script.projects.map((id) => (
+                      <a className="text-link" key={id} href={`#${id}`}>
+                        {t("Ver caso real", "Read real case")}:{" "}
+                        {projects.find((p) => p.id === id)?.name} ↗
+                      </a>
+                    ))}
+                  </section>
                 ))}
               </details>
             </div>
@@ -749,8 +809,8 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
               <div className="critique-log">
                 <p>
                   {t(
-                    "La primera prueba anónima descartó un CDN con aviso publicitario. La ronda 1 recuperó el contraste del guion y convirtió el dato rechazado en una marca de revisión visible. El móvil encuadra ahora la evidencia tras cada acción.",
-                    "The first anonymous test rejected a CDN with an advertising gate. Round 1 restored script contrast and turned rejected data into a visible revision mark. Mobile now frames evidence after each action.",
+                    "La prueba anónima descartó un CDN con aviso publicitario. Ronda 1: contraste del guion y dato rechazado visible. Ronda 2: fase y salida dentro del encuadre móvil; leer el resultado ya no simula haberlo verificado. Cada cambio nace de recorrer la web a 1440 y 390 px.",
+                    "Anonymous testing rejected a CDN with an advertising gate. Round 1: script contrast and visible rejected data. Round 2: mobile framing includes the stage and exit; reading a result no longer pretends to verify it. Each change comes from walking the site at 1440 and 390 px.",
                   )}
                 </p>
               </div>
