@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexprographics.github.io/sitemap.xml
