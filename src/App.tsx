@@ -14,7 +14,7 @@ const ordered = [
 function CaseBody({ project: p, lang }: { project: Project; lang: Lang }) {
   const t = (es: string, en: string) => (lang === "es" ? es : en);
   return (
-    <div className="case-body">
+    <div className="case-body" id={`${p.id}-evidence`}>
       <div className="case-problem">
         <span className="eyebrow">{t("EL PROBLEMA", "THE PROBLEM")}</span>
         <p>{p.problem[lang]}</p>
@@ -109,7 +109,8 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
         return;
       }
       const element = document.getElementById(id);
-      if (element instanceof HTMLDetailsElement) element.open = true;
+      const disclosure = element?.closest("details");
+      if (disclosure instanceof HTMLDetailsElement) disclosure.open = true;
       if (element)
         requestAnimationFrame(() => element.scrollIntoView({ block: "start" }));
     };
@@ -167,7 +168,14 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
             href="./index.html?lang=es"
             aria-current={lang === "es" ? "page" : undefined}
             onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              if (
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
               event.preventDefault();
               switchLang("es");
             }}
@@ -179,7 +187,14 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
             href="./en.html?lang=en"
             aria-current={lang === "en" ? "page" : undefined}
             onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              if (
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
               event.preventDefault();
               switchLang("en");
             }}
@@ -591,7 +606,11 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                     </ol>
                     <p>{script.limit[lang]}</p>
                     {script.projects.map((id) => (
-                      <a className="text-link" key={id} href={`#${id}`}>
+                      <a
+                        className="text-link"
+                        key={id}
+                        href={`#${id}-evidence`}
+                      >
                         {t("Ver caso real", "Read real case")}:{" "}
                         {projects.find((p) => p.id === id)?.name} ↗
                       </a>
