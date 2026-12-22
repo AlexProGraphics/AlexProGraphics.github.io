@@ -211,6 +211,9 @@ footer[id] {
   padding-top: 14px;
   padding-bottom: 8px;
 }
+.hero-index-link {
+  display: none;
+}
 .note-number {
   font-size: 12px;
 }
@@ -1277,6 +1280,19 @@ footer h2 {
     color: var(--red);
     padding: 0 0 9px;
     min-height: 44px;
+  }
+  .hero-index-link {
+    display: flex;
+    grid-column: 1/-1;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+  }
+  .hero-index-link span {
+    font-size: 25px;
   }
   .text-link > span {
     font-size: 25px;

@@ -49,3 +49,11 @@ Las tres rondas completas se registran al ejecutarlas.
 - booleanSequence y Grids: el motivo aún parecía nota al pie frente al aprobado. Se convierte en comprobante `03 / Motivo conservado`, en tinta y con doble regla, legible también sin color. 197: títulos distintos por versión para reconocer las hojas. 6G: se mantiene comprobante ancho en móvil. Quynh: contacto e índice ya directos, sin añadir navegación redundante.
 - Se documentan las dos críticas y cambios concretos en el cuaderno público, además del registro de entrega. Capturas propias; no se publica material de las referencias.
 - Grabación: https://app.devin.ai/sessions/fa965ddaa95a4c10bd7638d3408f8ff0?testRecording=b9393b03-32f7-49b3-a543-89ef0cff78d0 .
+
+### Ronda 3 — 8d9052b, desplegada en deed.page
+
+- Tercer recorrido completo ES/EN de portada a contacto, 1440×900 y 390×844, fuentes asentadas. Comprobante 03 alineado en los cuatro escenarios y distinguible en gris; sin repetir contenido privado. Nada enviado. Lectura, foco, reduced motion y fallback sin JS conservados.
+- booleanSequence: regla visible y mismo número de principio a fin. Grids: doble filete separa agenda de rastro. 6G: comprobante ancho, pliego propio móvil. 197: títulos distinguen las versiones. Quynh: faltaba acceso al índice desde la primera pantalla móvil; se añadió junto a Hermes y se pidió comprobación dirigida posterior.
+- La marca gratuita aún puede pasar sobre un destacado al cargar la portada o sobre el diagrama durante el scroll; el contenido se despeja al desplazar. No intercepta Contacto/GitHub ni tapa los avisos o el comprobante en las llegadas naturales. No se oculta la marca ni se paga por retirarla.
+- Se conservan los marcadores de trayectoria y LinkedIn: están requeridos por el contrato de contenido y se deben rellenar con datos de Alejandro antes de tratar la web como versión definitiva. No inventar ni reemplazar por un enlace supuesto.
+- Grabación final de la prueba, 39 s: https://app.devin.ai/sessions/fa965ddaa95a4c10bd7638d3408f8ff0?testRecording=b04f50b0-16bb-4a06-98e8-6bcb5d128a04 .

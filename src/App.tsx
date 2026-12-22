@@ -465,6 +465,10 @@ export default function App({ lang }: Props) {
                 {t("Ver Hermes en acción", "See Hermes in action")}
                 <span>↘</span>
               </a>
+              <a className="hero-index-link" href="#indice-casos">
+                {t("Ver los 7 casos", "View all 7 cases")}
+                <span>↘</span>
+              </a>
             </aside>
           </div>
           <div className="hero-bottom">
@@ -797,8 +801,8 @@ export default function App({ lang }: Props) {
               </p>
               <p>
                 {t(
-                  "Primera crítica: despejar GitHub de la marca del hosting y hacer visible la regla. Segunda: conservar el foco al leer las tres versiones y convertir el motivo en comprobante. Cada cambio se contrasta en la web desplegada a 1440 y 390 px, en ambos idiomas.",
-                  "First critique: clear GitHub from the hosting badge and expose the rule. Second: preserve focus while reading all three versions and turn the reason into a receipt. Each change is compared on the deployed site at 1440 and 390 px, in both languages.",
+                  "Primera crítica: despejar GitHub de la marca del hosting y hacer visible la regla. Segunda: conservar el foco al leer las tres versiones y convertir el motivo en comprobante. Tercera: llevar el índice de siete casos junto a Hermes en móvil. Tres rondas contrastadas en la web desplegada a 1440 y 390 px, en ambos idiomas.",
+                  "First critique: clear GitHub from the hosting badge and expose the rule. Second: preserve focus while reading all three versions and turn the reason into a receipt. Third: bring the seven-case index beside Hermes on mobile. Three rounds compared on the deployed site at 1440 and 390 px, in both languages.",
                 )}
               </p>
             </div>
