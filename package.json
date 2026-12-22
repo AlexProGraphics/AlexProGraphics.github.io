@@ -7,8 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build && node prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "check": "tsc -b",
-    "release:preview": "npm run build && node publish-preview.mjs"
+    "check": "tsc -b"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.8",
