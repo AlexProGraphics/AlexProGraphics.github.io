@@ -82,6 +82,13 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
       target?.focus({ preventScroll: true });
     });
   }
+  function returnToWalkthrough(desktopId: string) {
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      frameMobile("expediente");
+    } else {
+      requestAnimationFrame(() => document.getElementById(desktopId)?.focus());
+    }
+  }
   useEffect(() => {
     let saved: string | null = null;
     try {
@@ -412,6 +419,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                   {step < 4 ? (
                     <button
                       className="button navy"
+                      id="advance-step"
                       onClick={() => {
                         setStep((s) => nextStep(s));
                         setShowReceipt(false);
@@ -461,7 +469,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       onClick={() => {
                         setStep(0);
                         setShowReceipt(false);
-                        frameMobile("expediente");
+                        returnToWalkthrough("advance-step");
                       }}
                     >
                       {t("Verificar otra vez", "Verify again")}
@@ -474,13 +482,7 @@ export default function App({ initialLang = "es" }: { initialLang?: Lang }) {
                       className="receipt-close plain-button"
                       onClick={() => {
                         setShowReceipt(false);
-                        if (window.matchMedia("(max-width: 700px)").matches) {
-                          frameMobile("expediente");
-                        } else {
-                          requestAnimationFrame(() =>
-                            document.getElementById("receipt-toggle")?.focus(),
-                          );
-                        }
+                        returnToWalkthrough("receipt-toggle");
                       }}
                     >
                       {t("Volver al expediente", "Back to case file")} ↑
