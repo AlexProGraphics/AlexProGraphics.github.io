@@ -38,7 +38,7 @@ export default function ForecastCanvas({ paused, horizon, lang }: { paused: bool
       if (!ctx) return
       ctx.clearRect(0, 0, width, height)
       const left = 30, right = width - 15, top = 30, bottom = height - 40
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(200,220,196,.08)'
+      ctx.lineWidth = 1; ctx.strokeStyle = 'oklch(0.70 0.021 250 / .14)'
       for (let i = 0; i < 6; i++) {
         const y = top + (bottom - top) * i / 5
         ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke()
@@ -55,27 +55,27 @@ export default function ForecastCanvas({ paused, horizon, lang }: { paused: bool
         ctx.closePath()
       }
       const gradient = ctx.createLinearGradient(0, 0, width, height)
-      gradient.addColorStop(0, 'rgba(204,255,139,.025)'); gradient.addColorStop(1, 'rgba(204,255,139,.15)')
+      gradient.addColorStop(0, 'oklch(0.78 0.16 150 / .025)'); gradient.addColorStop(1, 'oklch(0.78 0.16 150 / .15)')
       trace(1.65); ctx.fillStyle = gradient; ctx.fill()
-      trace(.85); ctx.fillStyle = 'rgba(204,255,139,.075)'; ctx.fill()
+      trace(.85); ctx.fillStyle = 'oklch(0.78 0.16 150 / .075)'; ctx.fill()
       for (const m of [-1.65, 1.65]) {
-        ctx.beginPath(); ctx.strokeStyle = 'rgba(204,255,139,.22)'; ctx.setLineDash([3, 5])
+        ctx.beginPath(); ctx.strokeStyle = 'oklch(0.78 0.16 150 / .22)'; ctx.setLineDash([3, 5])
         for (let i = 0; i <= 150; i++) { const t = i / 150; const y = curve(t) + band(t) * m; if (!i) ctx.moveTo(x(t), y); else ctx.lineTo(x(t), y) }
         ctx.stroke(); ctx.setLineDash([])
       }
-      ctx.beginPath(); ctx.strokeStyle = '#ccff8b'; ctx.lineWidth = 2
+      ctx.beginPath(); ctx.strokeStyle = 'oklch(0.78 0.16 150)'; ctx.lineWidth = 2
       for (let i = 0; i <= 150; i++) { const t = i / 150; if (!i) ctx.moveTo(x(t), curve(t)); else ctx.lineTo(x(t), curve(t)) }
-      ctx.shadowColor = '#ccff8b'; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0
+      ctx.shadowColor = 'oklch(0.78 0.16 150)'; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0
       const t = pointer.current.x, px = x(t), py = curve(t)
       if (pointer.current.active) {
-      ctx.beginPath(); ctx.strokeStyle = 'rgba(204,255,139,.45)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([])
-      ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fillStyle = 'rgba(204,255,139,.1)'; ctx.fill()
-      ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fillStyle = '#ccff8b'; ctx.fill()
+      ctx.beginPath(); ctx.strokeStyle = 'oklch(0.80 0.15 75 / .60)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke(); ctx.setLineDash([])
+      ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fillStyle = 'oklch(0.78 0.16 150 / .1)'; ctx.fill()
+      ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fillStyle = 'oklch(0.80 0.15 75)'; ctx.fill()
       const value = (y: number) => Math.round(66 + (height / 2 - y) * .3)
       const next = { hour: Math.round(t * 24), p10: value(py + band(t) * 1.65), p50: value(py), p90: value(py - band(t) * 1.65) }
       setReadout(old => old && Object.keys(next).every(key => old[key as keyof typeof next] === next[key as keyof typeof next]) ? old : next)
       } else setReadout(old => old === null ? old : null)
-      ctx.font = '12px "JetBrains Mono", monospace'; ctx.fillStyle = '#aab5a4'
+      ctx.font = '12px "JetBrains Mono", monospace'; ctx.fillStyle = 'oklch(0.72 0.02 250)'
       const hours = width < 420 ? [0, 6, 12, 18, 24] : [0, 4, 8, 12, 16, 20, 24]
       hours.forEach((hour, i) => {
         ctx.textAlign = i === 0 ? 'left' : i === hours.length - 1 ? 'right' : 'center'
